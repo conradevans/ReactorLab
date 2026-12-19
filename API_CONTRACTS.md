@@ -72,7 +72,8 @@ restart success persisted through GET; duplicate Execute requests returned 409.
 A gateway returned HTML for the live 502 response, so the origin JSON body was
 not verified through that intermediary. GET restored the durable failure;
 an additional frontend test verifies HTML-error reconciliation without retry.
-Fresh assistant-suggestion live acceptance remains unproven.
+Fresh assistant-suggestion, separate Confirm/Execute, same-container restart,
+and read-only reload acceptance subsequently passed.
 
 ### MiniAI to MiniDeploy restart
 
@@ -118,8 +119,9 @@ attach/detach lifecycle routes to MiniBase.
 
 ## Future roadmap contracts
 
-Not implemented: a second executable action, preview lifecycle, MiniVault, or
-multi-node contracts. Phase 4D1's outcome projection is deployed; its remaining
-live acceptance limitation is recorded in `PRODUCTION_VERIFICATION.md`.
-Future contracts must preserve bounded typed input, least privilege, explicit
-authorization, durable audit, and no blind retry.
+Not implemented: a second executable action, conversational repository
+deployment, preview lifecycle, MiniVault, or multi-node contracts. Phase 4D1's
+outcome projection is deployed and fully accepted. Roadmap V2 defines the
+official future order in `ROADMAP.md`. Future contracts must preserve bounded
+typed input, least privilege, explicit authorization, durable audit, and no
+blind retry.

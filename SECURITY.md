@@ -78,7 +78,8 @@ unsafe proposals and failed investigations remain audit evidence.
 - Phase 4D1 durably labels ambiguous action outcomes. Automated ambiguity tests
   pass; no production outage was manufactured to induce ambiguity. Bounded live
   failure/success tests retained administrator authentication and duplicate
-  protection. Fresh assistant-suggestion live acceptance remains unproven.
+  protection. Fresh assistant-suggestion, separate Confirm/Execute, reload, and
+  final integrity acceptance passed without weakening safety boundaries.
 - MiniDeploy restart has no durable operation ID for causal proof.
 - Same-Dell backups do not protect against physical storage loss.
 
@@ -91,6 +92,7 @@ or authentication bypasses.
 
 ## Future roadmap security
 
-Planned, not current: MiniVault; least-privilege specialized agents; untrusted
-web research; preview isolation before source editing; Git-backed changes;
+Planned, not current under Roadmap V2: bounded conversational repository
+deployment; preview isolation; untrusted web research; AI trustworthiness
+evaluation; Git-backed changes; least-privilege specialized agents; MiniVault;
 off-node encrypted recovery; and secure multi-node identity/enrollment.

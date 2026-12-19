@@ -118,7 +118,8 @@ deliberately deterministic.
 
 ## Future roadmap models
 
-Not implemented: persisted post-action target observations, preview
-identity, Git-backed source changes, object storage, MiniVault identities and
-rotation, agent capability grants, platform restore manifests, or multi-node
-identity/placement.
+Not implemented: persisted post-action target observations, conversational
+repository deployment plans, preview identity, Git-backed source changes,
+object storage, MiniVault identities and rotation, agent capability grants,
+platform restore manifests, or multi-node identity/placement. Their official
+Roadmap V2 order is defined in `ROADMAP.md`.

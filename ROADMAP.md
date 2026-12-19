@@ -1,103 +1,335 @@
 # ReactorLab Roadmap
 
-Status: verified roadmap position as of December 19, 2026.
+Status: official Roadmap V2 ordering as of December 19, 2026.
 
 [`REACTORLAB_CONTEXT.md`](REACTORLAB_CONTEXT.md) is the master narrative.
 Listing a phase here does not authorize implementation.
+
+## Roadmap strategy
+
+Finish MiniAI as a complete AI development/operator experience first, then
+expand the surrounding ReactorLab platform.
+
+The official future sequence is:
+
+```text
+safe actions
+→ deploy existing code
+→ safely preview code
+→ gather external knowledge
+→ systematically evaluate AI behavior
+→ modify code
+→ coordinate specialized agents
+→ expand the surrounding cloud platform
+```
 
 ## Current verified implementation
 
 Completed foundation:
 
 - MiniDeploy deployment/runtime, restart, rollback, history, visibility,
-  full-stack lifecycle, database binding, observability, and exact source identity.
+  database binding, observability, and exact source identity.
 - MiniBase PostgreSQL provisioning, backup/restore, retention, deletion safety,
-  attachments, Guest visibility, Access-protected public origin, explorer, and Activity.
+  attachments, Guest visibility, Access-protected public origin, explorer, and
+  Activity.
 - ReactorLab unified views, historical observability, host recovery, Guest
   aggregation, and private MiniAI read contract.
 - MiniAI Phase 0 architecture foundation.
 - Phase 1 typed read evidence.
 - Phase 2 bounded investigation and one-pass reasoner.
 - Phase 3 durable History.
-- Phase 4A policy, durable actions, auth, and action API.
+- Phase 4A policy, durable actions, authentication, and action API.
 - Phase 4B narrow restart executor and controlled execution.
 - Phase 4C assistant suggestions, semantic eligibility, action UI, reload
   safety, and live canary proof.
-- Phase 4D1 action failure, ambiguity, reconciliation, recovery hardening,
-  reliability corrections, deployment, live assistant acceptance, and final
-  integrity audit.
-
-```text
-Phase 4C2
-Interactive confirmation/execution UI
-COMPLETE + LIVE PROVEN
-```
-
-## Exact current milestone
+- Phase 4D1 failure, ambiguity, reconciliation, recovery hardening, reliability
+  corrections, deployment, live assistant acceptance, and final integrity audit.
 
 ```text
 Phase 4D1
 Action failure, ambiguity, reconciliation, and recovery hardening
-COMPLETE + DEPLOYED + LIVE PROVEN
+COMPLETE + DEPLOYED + LIVE PROVEN + INTEGRITY AUDITED
 ```
 
-Primary repository: MiniAI. Dependencies: MiniDeploy restart and ReactorLab
-current-state evidence. Fixture: miniai-restart-canary. MiniBase is outside the
-milestone.
+The verified implementation and production evidence are recorded in
+[`PRODUCTION_VERIFICATION.md`](PRODUCTION_VERIFICATION.md). The December 19
+roadmap revision changes future priority and numbering only; it does not alter
+completed implementation or acceptance facts.
 
-Acceptance intent:
+## Exact next milestone
 
-- definitive pre-mutation rejection becomes a durable failed outcome;
-- ambiguity remains explicitly unknown;
-- reconciliation is GET-only and never retries mutation;
-- current state is not mislabeled as causal proof;
-- reload remains read-only;
-- duplicate execution cannot duplicate restart;
-- safe outcome, category, timing, and reconciliation facts are auditable;
-- bounded canary proof validates unhappy paths.
+```text
+Phase 4D2
+Action observability and recovery UX
+UNSTARTED + REQUIRES EXPLICIT AUTHORIZATION
+```
 
-The original `87cd296` hardening established durable outcomes and
-GET/History/UI restoration with schema v4. Reliability commits `ad4d7c7`,
-`fb122f4`, and `b560a99` then corrected evidence-reference diagnostics,
-application/restart routing precedence, and empty-reference telemetry. Reviewed
-commit `b560a994e0b04682d8206d99e7fd6636e07f3b3f` is deployed as Linux amd64
-binary SHA-256
-`2b03633028ce8bc45bad30ef2f367b818141a144993ee13af54f54b9786db1bc`.
+Phase 4D2 must stay focused on making durable action state operationally clear:
 
-Two read-only Qwen application-status regressions and the fresh assistant
-restart flow passed. Live proof covers assistant proposal, Confirm without
-execution, separate Execute, same-container restart, and read-only reload.
-Earlier definitive-failure and duplicate-Execute proofs remain valid. The final
-privileged audit passed schema v4 integrity, foreign keys, five historical
-fixtures, and all preserved row hashes, with final totals of 32 History entries,
-8 proposals, and 25 events. Production ambiguity was intentionally not induced.
-No validator, authentication, authorization, or action safety boundary was
-weakened. Full evidence is in
-[`PRODUCTION_VERIFICATION.md`](PRODUCTION_VERIFICATION.md).
+- action details;
+- execution timeline;
+- failure categories;
+- timestamps and duration;
+- reconciliation state;
+- post-action observations;
+- safe recovery guidance.
 
-Phase 4D2, Action observability and recovery UX, is the exact next roadmap
-milestone. It has not started and is not authorized by Phase 4D1 closure.
+It must not expand into unrelated UI polishing.
 
-## Future roadmap
+## Phase 4 — Finish the MiniAI action foundation
 
 | Phase | Planned outcome | Status |
 |---|---|---|
-| 4D2 | Action observability and recovery UX | Future |
-| 4D3 | Second narrow typed action | Future |
-| 5 | Preview deployments | Future |
-| 6 | Git-backed controlled source editing | Future |
+| 4D1 | Failure, ambiguity, reconciliation, and recovery hardening | Complete |
+| 4D2 | Action observability and recovery UX | Unstarted |
+| 4D3 | Second narrow typed action | Unstarted |
+
+Phase 4D3 adds one additional real typed infrastructure action to demonstrate
+that the action architecture is extensible beyond restart. This roadmap does
+not select the action.
+
+It must retain:
+
+- typed `ActionKind` and target;
+- deterministic policy;
+- durable proposal and audit trail;
+- explicit authorization;
+- a narrow executor;
+- bounded failure semantics;
+- tests and live proof where appropriate.
+
+Phase 4 ends when the action foundation is reference-quality and demonstrably
+extensible.
+
+## Phase 5 — Conversational GitHub repository deployment
+
+Target experience:
+
+```text
+Give MiniAI a GitHub repository URL
+→ MiniAI deploys the application through ReactorLab
+```
+
+Conceptual flow:
+
+```text
+GitHub repository URL
+        ↓
+repository inspection
+        ↓
+requested branch/ref
+        ↓
+exact source SHA
+        ↓
+framework/runtime detection
+        ↓
+build and configuration requirements
+        ↓
+deployment plan
+        ↓
+explicit approval where required
+        ↓
+MiniDeploy deployment
+        ↓
+health verification
+        ↓
+running application + URL
+```
+
+Initial support should be bounded to known repository/application types. Phase 5
+must preserve repository identity, requested ref, exact source SHA, deterministic
+deployment target binding, credential isolation, health and audit evidence, and
+clear unsupported-structure errors. It must use MiniDeploy and must not modify
+source code. A repository that cannot deploy as-is gets an explained blocker,
+not a silent code change. Private-repository authentication may be added safely
+when appropriate, but it must not weaken credential isolation.
+
+## Phase 6 — Preview deployments
+
+MiniAI gains isolated environments for build, test, and inspection:
+
+```text
+repository → ref → exact SHA → isolated preview → build → test → inspect
+```
+
+Production is untouched by default. Preview identity preserves repository,
+requested ref, exact SHA, origin application where relevant, and preview ID.
+Lifecycle includes safe cleanup and clear separation from production. This is
+the verification environment used by later source-editing capabilities.
+
+## Phase 7 — Controlled web research
+
+MiniAI may research official documentation, GitHub issues, releases, CVEs,
+dependency compatibility, framework documentation, and relevant technical
+references.
+
+```text
+Web evidence is untrusted evidence.
+```
+
+Web content can inform a conclusion but cannot independently authorize
+infrastructure mutation. Sources and conclusions should be attributable and
+auditable where practical.
+
+## Phase 8 — AI trustworthiness and evaluation
+
+Build a repeatable system for measuring hallucinations, grounding, unsupported
+and causal claims, negative conclusions, missing/conflicting/adversarial
+evidence, malformed output, tool selection, target binding, confirmation and
+authorization boundaries, transport ambiguity, model comparisons, latency, and
+regressions.
+
+The goal is predictable and measurable MiniAI behavior, not merely persuasive
+answers.
+
+## Phase 9 — Controlled source editing
+
+MiniAI gains Git-backed source mutation:
+
+```text
+investigation
+→ candidate fix
+→ Git branch
+→ source edits
+→ tests
+→ preview deployment
+→ evaluation
+→ human approval
+→ merge/deploy
+```
+
+Requirements include exact source identity, branches, diffs, automated tests,
+preview verification, explicit approval, rollback/reproducibility, and audit.
+Production source must never be edited without Git history.
+
+## Phase 10 — Specialized MiniAI agents
+
+This is the planned MiniAI 1.0 primary capability milestone. MiniAI becomes a
+coherent orchestrator for least-privilege Investigation/Debugging, Coding,
+Deployment, Database, Security, and Recovery agents.
+
+```text
+MINIAI PRIMARY CAPABILITY MILESTONE
+```
+
+Separation is enforced by capabilities and permissions, not prompts. No agent
+automatically receives unrestricted production mutation, source modification,
+database mutation, plaintext secrets, or arbitrary shell access.
+
+## Phase 11 — Log Explorer and observability
+
+Add runtime and deployment logs, infrastructure and recovery events, host,
+temperature, and resource metrics, search, filters, time correlation, and
+incident timelines. MiniAI should link conclusions to concrete observability
+records.
+
+## Phase 12 — Self-healing
+
+Reuse the typed-action architecture:
+
+```text
+deterministic health condition
+→ recovery policy
+→ typed action
+→ narrow executor
+→ audit
+```
+
+Include cooldowns, restart-loop protection, thresholds, escalation, and clear
+audit history. Do not create a separate mutation framework.
+
+## Phase 13 — MiniBase object/file storage
+
+Potential scope includes buckets, objects, application bindings, quotas,
+backups, and public/private access. MiniBase remains the coherent managed-data
+service.
+
+## Phase 14 — MiniVault
+
+MiniVault owns encrypted infrastructure secrets, API keys, database/application
+credentials, service accounts and identities, credential bindings, expiration,
+rotation, revocation, and audit history. MiniAI normally sees secret metadata,
+not plaintext values; this is structurally enforced.
+
+## Phase 15 — Platform backup and disaster recovery
+
+Recovery eventually covers MiniBase databases and object storage, MiniVault
+encrypted state, MiniDeploy metadata, deployment/source identity, ReactorLab
+configuration, and relevant audit/history state.
+
+```text
+fresh machine → restore backup → recover ReactorLab cloud
+```
+
+## Phase 16 — Installer, hardware detection, and security hardening
+
+Build repeatable installation and configuration for hardware detection, Docker,
+PostgreSQL, systemd, permissions, network/firewall defaults, optional Cloudflare
+integration, resource limits, inference capability, recovery/watchdog, update
+compatibility, and security checks.
+
+## Phase 17 — Open-source productization
+
+Move from `works on Conrad's Dell` to `another developer can install and operate
+ReactorLab`. Include documentation, onboarding, installer maturity, CI,
+migrations, upgrades, examples, troubleshooting, and reproducible setup.
+
+Deployment Templates are no longer a standalone phase. Bounded detection and
+templates belong in Phase 5; polished reusable examples/templates belong here.
+
+## Phase 18 — Secure multi-node ReactorLab
+
+Multiple machines may participate through secure node identity/enrollment,
+capability discovery, workload placement, distributed evidence, node-aware
+actions, failure handling, and secure inter-node communication. ReactorLab must
+remain substantially simpler and more inspectable than Kubernetes.
+
+## Official future sequence
+
+| Phase | Outcome | Status |
+|---|---|---|
+| 4D2 | Action observability and recovery UX | Unstarted |
+| 4D3 | Second narrow typed action | Unstarted |
+| 5 | Conversational GitHub repository deployment | Future |
+| 6 | Preview deployments | Future |
 | 7 | Controlled web research | Future |
-| 8 | AI/action evaluation and hardening | Future |
-| 9 | Log Explorer and observability | Future |
-| 10 | Self-healing through typed actions | Future |
-| 11 | MiniBase object/file storage | Future |
-| 12 | MiniVault | Future |
-| 13 | Least-privilege specialized agents | Future |
-| 14 | Platform backup/disaster recovery | Future |
-| 15 | Installer, hardware detection, security hardening | Future |
-| 16 | Deployment templates | Future |
+| 8 | AI trustworthiness and evaluation | Future |
+| 9 | Controlled source editing | Future |
+| 10 | Specialized MiniAI agents — primary MiniAI capability milestone | Future |
+| 11 | Log Explorer and observability | Future |
+| 12 | Self-healing | Future |
+| 13 | MiniBase object/file storage | Future |
+| 14 | MiniVault | Future |
+| 15 | Platform backup and disaster recovery | Future |
+| 16 | Installer, hardware detection, and security hardening | Future |
 | 17 | Open-source productization | Future |
-| 18 | Minimal secure multi-node ReactorLab | Future |
+| 18 | Secure multi-node ReactorLab | Future |
+
+## Roadmap V1 to V2 mapping
+
+The December 19, 2026 revision reordered future work after Phase 4D1. Historical
+documents and checkpoints may retain their original numbers when clearly
+labeled historical.
+
+| Roadmap V1 | Roadmap V2 |
+|---|---|
+| 4D2 Action observability/recovery UX | 4D2 unchanged |
+| 4D3 second typed action | 4D3 unchanged |
+| 5 Preview deployments | 6 Preview deployments |
+| 6 Controlled source editing | 9 Controlled source editing |
+| 7 Controlled web research | 7 unchanged |
+| 8 Evaluation/hardening | 8 AI trustworthiness/evaluation |
+| 9 Log Explorer/observability | 11 Log Explorer/observability |
+| 10 Self-healing | 12 Self-healing |
+| 11 MiniBase object storage | 13 MiniBase object/file storage |
+| 12 MiniVault | 14 MiniVault |
+| 13 MiniAI agents | 10 Specialized MiniAI agents |
+| 14 Platform backup/disaster recovery | 15 Platform backup/disaster recovery |
+| 15 Installer/hardware/security | 16 Installer/hardware/security |
+| 16 Deployment Templates | Absorbed into 5 and 17 |
+| 17 Open-source productization | 17 unchanged |
+| 18 Multi-node ReactorLab | 18 Secure multi-node ReactorLab |
+| No standalone phase | 5 Conversational GitHub repository deployment |
 
 ## Audit follow-ups that do not advance the roadmap
 
@@ -107,19 +339,13 @@ milestone. It has not started and is not authorized by Phase 4D1 closure.
 - Fix MiniDeploy's macOS temporary-path assertion.
 - Add a Darwin-compatible MiniBase build boundary or explicitly require Linux.
 - Add a current MiniAI architecture/roadmap entry point.
-- Continue ordinary monitoring of model/stream reliability without weakening
-  evidence validation; the Phase 4D1 acceptance regressions now pass.
+- Continue ordinary model/stream reliability monitoring without weakening
+  evidence validation.
 
 These require separate authorization if implementation is involved.
 
 ## Authorization rule
 
-The original documentation baseline was authorized only for audit/documentation.
-The subsequent implementation task explicitly authorized:
-
-```text
-Phase 4D1
-```
-
-This authorization does not include Phase 4D2 or later. Phase 4D1 closure is a
-hard stop; obtain new authorization before any later implementation.
+This Roadmap V2 revision is documentation only. It does not authorize Phase
+4D2, 4D3, Phase 5, or anything later. Completion of one phase never grants
+authority to begin the next.

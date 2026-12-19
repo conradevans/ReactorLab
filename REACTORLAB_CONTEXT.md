@@ -4,7 +4,8 @@ Last major handoff update: December 19, 2026
 
 Latest execution status: section 154 supersedes all earlier Phase 4D1 checkpoint
 status. Phase 4D1 is COMPLETE, deployed, live-proven, and integrity-audited.
-Phase 4D2 is the exact next milestone; it is unstarted and unauthorized.
+Section 155 defines the official Roadmap V2 order. Phase 4D2 is the exact next
+milestone; it is unstarted and unauthorized.
 
 This document is the canonical engineering handoff for the entire ReactorLab platform.
 
@@ -2412,7 +2413,7 @@ If it becomes reproducible, diagnose before changing timeout values.
 
 ---
 
-# 77. Completed MiniAI Roadmap
+# 77. Completed MiniAI Roadmap Through Phase 4D1
 
 ```text
 Phase 0
@@ -2466,27 +2467,31 @@ COMPLETE + LIVE PROVEN
 Phase 4C2
 Interactive confirmation/execution UI
 COMPLETE + LIVE PROVEN
+
+Phase 4D1
+Failure, ambiguity, reconciliation, recovery hardening, and reliability
+COMPLETE + DEPLOYED + LIVE PROVEN + INTEGRITY AUDITED
 ```
 
 ---
 
-# 78. Immediate Next Milestone
+# 78. Immediate Next Milestone After Roadmap V2
 
-Current roadmap ceiling unless explicitly changed:
+Next official milestone (this does not authorize implementation):
 
 ```text
-Phase 4D1
+Phase 4D2
 ```
 
 Title:
 
-> Action failure, ambiguity, reconciliation, and recovery hardening.
+> Action observability and recovery UX.
 
 Do not begin later roadmap implementation unless explicitly authorized.
 
 ---
 
-# 79. Phase 4D1 Purpose
+# 79. Completed Phase 4D1 Purpose
 
 The happy path is proven:
 
@@ -2520,7 +2525,7 @@ The system must never lie about whether an action occurred.
 
 ---
 
-# 80. Phase 4D1 Acceptance Criteria
+# 80. Completed Phase 4D1 Acceptance Criteria
 
 ## Definitive failure
 
@@ -2663,7 +2668,16 @@ live proof where appropriate
 
 ---
 
-# 83. Phase 5 — Preview Deployments
+## Historical Roadmap V1 reference for sections 83–104
+
+Sections 83–104 preserve the future-roadmap numbering that existed before the
+December 19, 2026 priority change. They are historical planning evidence, not
+current phase guidance. Section 155 and `ROADMAP.md` define the official Roadmap
+V2 sequence.
+
+---
+
+# 83. Historical Roadmap V1: Phase 5 — Preview Deployments
 
 Future MiniAI flow:
 
@@ -2695,7 +2709,7 @@ Production must not be touched by default.
 
 ---
 
-# 84. Why Preview Comes Before Source Editing
+# 84. Historical Roadmap V1: Why Preview Comes Before Source Editing
 
 MiniAI needs a safe verification environment before it gains code-writing ability.
 
@@ -2717,7 +2731,7 @@ production
 
 ---
 
-# 85. Phase 6 — Controlled Source Editing
+# 85. Historical Roadmap V1: Phase 6 — Controlled Source Editing
 
 Source mutation should be Git-backed.
 
@@ -2750,7 +2764,7 @@ Git provides:
 
 ---
 
-# 86. Phase 7 — Controlled Web Research
+# 86. Historical Roadmap V1: Phase 7 — Controlled Web Research
 
 MiniAI should eventually research:
 
@@ -2771,7 +2785,7 @@ A webpage must never authorize an infrastructure action.
 
 ---
 
-# 87. Phase 8 — Evaluation and Hardening
+# 87. Historical Roadmap V1: Phase 8 — Evaluation and Hardening
 
 Build a repeatable evaluation suite for:
 
@@ -2796,7 +2810,7 @@ The objective is predictable system behavior, not merely attractive answers.
 
 ---
 
-# 88. Phase 9 — Log Explorer / Observability
+# 88. Historical Roadmap V1: Phase 9 — Log Explorer / Observability
 
 Future ReactorLab observability should include:
 
@@ -2814,7 +2828,7 @@ MiniAI should eventually link conclusions directly to these records.
 
 ---
 
-# 89. Phase 10 — Self-Healing
+# 89. Historical Roadmap V1: Phase 10 — Self-Healing
 
 Automatic recovery should reuse the Phase 4 action architecture.
 
@@ -2844,7 +2858,7 @@ Self-healing should include:
 
 ---
 
-# 90. Phase 11 — MiniBase Object Storage
+# 90. Historical Roadmap V1: Phase 11 — MiniBase Object Storage
 
 MiniBase should eventually add object/file storage.
 
@@ -2861,7 +2875,7 @@ Do not create unnecessary Mini services when MiniBase can coherently own managed
 
 ---
 
-# 91. Phase 12 — MiniVault
+# 91. Historical Roadmap V1: Phase 12 — MiniVault
 
 The preferred name is:
 
@@ -2889,7 +2903,7 @@ The primary purpose is ReactorLab infrastructure secrets and identity.
 
 ---
 
-# 92. MiniVault Secret Model
+# 92. Historical Roadmap V1: MiniVault Secret Model
 
 Applications may conceptually bind values such as:
 
@@ -2915,7 +2929,7 @@ This must be structural, not prompt-based.
 
 ---
 
-# 93. Phase 13 — MiniAI Agents
+# 93. Historical Roadmap V1: Phase 13 — MiniAI Agents
 
 MiniAI should eventually become an orchestrator for specialized agents.
 
@@ -2934,7 +2948,7 @@ Agents must be separated by permissions and capabilities, not merely different p
 
 ---
 
-# 94. Coding Agent
+# 94. Historical Roadmap V1: Coding Agent
 
 Potential capabilities:
 
@@ -2955,7 +2969,7 @@ arbitrary production DB mutation
 
 ---
 
-# 95. Deployment Agent
+# 95. Historical Roadmap V1: Deployment Agent
 
 Potential capabilities:
 
@@ -2970,7 +2984,7 @@ Should not automatically have:
 
 ---
 
-# 96. Recovery Agent
+# 96. Historical Roadmap V1: Recovery Agent
 
 Potential capabilities:
 
@@ -2986,7 +3000,7 @@ Should not have:
 
 ---
 
-# 97. Security Agent
+# 97. Historical Roadmap V1: Security Agent
 
 Potential capabilities:
 
@@ -3000,7 +3014,7 @@ Should not have plaintext secret dumping.
 
 ---
 
-# 98. Why Agents Must Be Least-Privilege
+# 98. Historical Roadmap V1: Why Agents Must Be Least-Privilege
 
 A single omnipotent AI with every tool makes accidental cross-domain actions too easy.
 
@@ -3014,7 +3028,7 @@ Agent separation should improve:
 
 ---
 
-# 99. Phase 14 — Platform Backup / Disaster Recovery
+# 99. Historical Roadmap V1: Phase 14 — Platform Backup / Disaster Recovery
 
 Future backup scope should include:
 
@@ -3036,7 +3050,7 @@ fresh machine
 
 ---
 
-# 100. Phase 15 — Installer / Hardware / Security Hardening
+# 100. Historical Roadmap V1: Phase 15 — Installer / Hardware / Security Hardening
 
 A finished installer should eventually detect/configure:
 
@@ -3058,7 +3072,7 @@ The exact installer technology is not yet fixed.
 
 ---
 
-# 101. Phase 16 — Deployment Templates
+# 101. Historical Roadmap V1: Phase 16 — Deployment Templates
 
 Potential templates:
 
@@ -3074,7 +3088,7 @@ Templates should reduce repeated configuration without hiding what is actually d
 
 ---
 
-# 102. Phase 17 — Open-Source Productization
+# 102. Historical Roadmap V1: Phase 17 — Open-Source Productization
 
 Before broad release:
 
@@ -3104,7 +3118,7 @@ another developer can install and operate it
 
 ---
 
-# 103. Phase 18 — Multi-Node ReactorLab
+# 103. Historical Roadmap V1: Phase 18 — Multi-Node ReactorLab
 
 CURRENT DECISION:
 
@@ -3118,7 +3132,7 @@ Multi-node remains deliberately late.
 
 ---
 
-# 104. Multi-Node Vision
+# 104. Historical Roadmap V1: Multi-Node Vision
 
 Future node capabilities may include:
 
@@ -4105,7 +4119,10 @@ VERIFY ALL OF THESE BEFORE WORK.
 
 ---
 
-# 147. Current Roadmap
+# 147. Historical Roadmap V1 Summary
+
+This section preserves the roadmap order that existed before December 19,
+2026. It is not current guidance. Section 155 supersedes it.
 
 Completed foundation:
 
@@ -4129,7 +4146,7 @@ live confirmation/execution proof
 reload safety proof
 ```
 
-Next:
+Next at that historical checkpoint:
 
 ```text
 Phase 4D1
@@ -4142,7 +4159,7 @@ Phase 4D3
 Second real typed action
 ```
 
-Then:
+Then, under Roadmap V1:
 
 ```text
 Phase 5
@@ -4190,13 +4207,12 @@ Multi-node ReactorLab
 Final stabilization
 ```
 
-Numbering may evolve as requirements become clearer.
-
-Do not treat numbering as more important than architecture.
+The numbering was later deliberately reordered. Do not use this section to plan
+new work.
 
 ---
 
-# 148. Immediate Current Instruction
+# 148. Historical Immediate Instruction Before Phase 4D1
 
 At the time this document was created:
 
@@ -4204,13 +4220,13 @@ At the time this document was created:
 Phase 4C is complete.
 ```
 
-Current next milestone:
+The next milestone at that time was:
 
 ```text
 Phase 4D1
 ```
 
-Codex should first:
+The expected initial audit was:
 
 1. inspect all workspace repositories,
 2. inspect Git status in all repositories,
@@ -4219,7 +4235,7 @@ Codex should first:
 5. report any discrepancies,
 6. verify that Phase 4D1 is still the correct next milestone.
 
-Do not modify implementation code during the initial audit unless the user explicitly asks to begin the phase.
+This instruction was completed and is retained only as historical context.
 
 ---
 
@@ -4625,3 +4641,166 @@ reproduce evidence.
 
 Phase 4D1 is complete. Phase 4D2, Action observability and recovery UX, is the
 exact next roadmap milestone. It has not started and requires new authorization.
+
+---
+
+# 155. Official Roadmap V2 Reordering — December 19, 2026
+
+This documentation-only revision supersedes the future ordering in historical
+sections 83–104 and 147. It changes priorities and phase numbers after Phase 4D1;
+it does not change completed implementation or production evidence.
+
+The strategy is:
+
+> Finish MiniAI as a complete AI development/operator experience first, then
+> expand the surrounding ReactorLab platform.
+
+## Phase 4 — Finish the action foundation
+
+Phase 4D1 is complete. Phase 4D2 is the exact next milestone and remains
+unstarted and unauthorized. Keep it focused on action details, execution
+timeline, failure categories, timestamps/duration, reconciliation state,
+post-action observations, and safe recovery guidance. Do not broaden it into
+unrelated UI work.
+
+Phase 4D3 remains unstarted. It adds one yet-to-be-selected narrow typed
+infrastructure action to prove extensibility beyond restart. It must retain a
+typed `ActionKind` and target, deterministic policy, durable proposal, explicit
+authorization, narrow executor, audit trail, bounded failure semantics, tests,
+and live proof where appropriate.
+
+## Official future sequence
+
+```text
+Phase 4D2
+Action observability and recovery UX
+
+Phase 4D3
+Second narrow typed action
+
+Phase 5
+Conversational GitHub repository deployment
+
+Phase 6
+Preview deployments
+
+Phase 7
+Controlled web research
+
+Phase 8
+AI trustworthiness and evaluation
+
+Phase 9
+Controlled source editing
+
+Phase 10
+Specialized MiniAI agents
+MINIAI PRIMARY CAPABILITY MILESTONE
+
+Phase 11
+Log Explorer and observability
+
+Phase 12
+Self-healing
+
+Phase 13
+MiniBase object/file storage
+
+Phase 14
+MiniVault
+
+Phase 15
+Platform backup and disaster recovery
+
+Phase 16
+Installer, hardware detection, and security hardening
+
+Phase 17
+Open-source productization
+
+Phase 18
+Secure multi-node ReactorLab
+```
+
+## Phase 5 — Conversational GitHub repository deployment
+
+The next major product milestone after Phase 4 is:
+
+```text
+GitHub repository URL
+→ repository/ref inspection
+→ exact source SHA
+→ bounded framework/runtime detection
+→ configuration requirements
+→ deployment plan and approval
+→ MiniDeploy deployment
+→ health verification
+→ running application + URL
+```
+
+Phase 5 preserves repository identity, requested ref, exact source commit,
+deterministic target binding, credentials, health, and audit evidence. It uses
+MiniDeploy and supports a bounded set of repository types. It does not modify
+source. If the repository cannot deploy as-is, MiniAI explains the blocker.
+Private-repository authentication may be added only with preserved credential
+isolation.
+
+## MiniAI-first capability path
+
+Phase 6 adds isolated previews with repository/ref/SHA/preview identity and safe
+cleanup. Phase 7 adds attributable research while treating web content as
+untrusted evidence that cannot authorize mutation. Phase 8 makes MiniAI behavior
+measurable across grounding, authorization, adversarial evidence, transport,
+ambiguity, latency, and regressions.
+
+Phase 9 adds Git-backed source edits only through branches, diffs, tests,
+previews, evaluation, human approval, and reproducible merge/deploy. Phase 10 is
+the primary planned MiniAI 1.0 capability milestone: a coherent interface over
+least-privilege Investigation/Debugging, Coding, Deployment, Database, Security,
+and Recovery agents. Capability boundaries, not prompts, enforce separation.
+
+## Platform expansion after the MiniAI milestone
+
+Phase 11 adds correlated logs and observability. Phase 12 reuses typed actions
+for bounded self-healing. Phase 13 adds MiniBase object/file storage. Phase 14
+adds structurally protected MiniVault secrets and identity. Phase 15 adds
+platform backup/disaster recovery. Phase 16 adds repeatable installation,
+hardware detection, and security hardening. Phase 17 productizes the platform
+for other operators. Phase 18 adds secure multi-node operation while remaining
+substantially simpler and more inspectable than Kubernetes.
+
+Deployment Templates are no longer a standalone phase. Bounded deployment
+detection/templates are part of Phase 5; polished reusable examples/templates
+are part of Phase 17.
+
+## Roadmap V1 to V2 mapping
+
+| Roadmap V1 | Roadmap V2 |
+|---|---|
+| 4D2 Action observability/recovery UX | 4D2 unchanged |
+| 4D3 second typed action | 4D3 unchanged |
+| 5 Preview deployments | 6 Preview deployments |
+| 6 Controlled source editing | 9 Controlled source editing |
+| 7 Controlled web research | 7 unchanged |
+| 8 Evaluation/hardening | 8 AI trustworthiness/evaluation |
+| 9 Log Explorer/observability | 11 Log Explorer/observability |
+| 10 Self-healing | 12 Self-healing |
+| 11 MiniBase object storage | 13 MiniBase object/file storage |
+| 12 MiniVault | 14 MiniVault |
+| 13 MiniAI agents | 10 Specialized MiniAI agents |
+| 14 Platform backup/disaster recovery | 15 Platform backup/disaster recovery |
+| 15 Installer/hardware/security | 16 Installer/hardware/security |
+| 16 Deployment Templates | Absorbed into 5 and 17 |
+| 17 Open-source productization | 17 unchanged |
+| 18 Multi-node ReactorLab | 18 Secure multi-node ReactorLab |
+| No standalone phase | 5 Conversational GitHub repository deployment |
+
+Historical evidence keeps the phase numbers it used at the time when clearly
+labeled as Roadmap V1 or a historical checkpoint. All current and future
+planning must use Roadmap V2.
+
+## Authorization boundary
+
+This revision authorizes documentation restructuring only. It does not authorize
+implementation of Phase 4D2, Phase 4D3, Phase 5, or anything later. Completing
+one phase never grants authority to begin the next.

@@ -1,6 +1,6 @@
 # ReactorLab Architecture
 
-Status: verified workspace architecture as of November 17, 2026.
+Status: verified workspace architecture as of December 19, 2026.
 
 [`REACTORLAB_CONTEXT.md`](REACTORLAB_CONTEXT.md) is the master narrative and
 engineering handoff. This document is the focused architecture reference.
@@ -86,9 +86,9 @@ There is no current multi-node scheduler, consensus layer, or service mesh.
 ## Known current limitations
 
 - Phase 4D1 durably records ambiguity and restores execution outcomes,
-  categories, and timestamps through GET/History. Automated tests and bounded
-  live failure/direct-user success checks pass. Fresh assistant-suggestion
-  live acceptance remains unproven; see `PRODUCTION_VERIFICATION.md`.
+  categories, and timestamps through GET/History. Its automated, live
+  assistant-suggestion, confirmation/execution, reload, and integrity acceptance
+  passed; see `PRODUCTION_VERIFICATION.md`.
 - MiniDeploy restart has no durable operation identity proving causation.
 - Same-Dell backups do not protect against physical storage loss.
 - Some Linux-specific code/tests do not run cleanly on the Mac; see
@@ -96,13 +96,13 @@ There is no current multi-node scheduler, consensus layer, or service mesh.
 
 ## Future roadmap architecture
 
-Phase 4D1 is deployed but not marked complete. Planned later: 4D2 recovery UX;
-4D3 a second action;
-previews; Git-backed source editing;
-controlled web research; evaluation; expanded observability; self-healing;
-MiniBase object storage; MiniVault; specialized least-privilege agents;
-off-node disaster recovery; installer/productization; and late multi-node
-ReactorLab.
+Phase 4D1 is complete. Roadmap V2 finishes the action foundation with 4D2
+recovery UX and 4D3 a second action, then prioritizes conversational GitHub
+repository deployment, previews, controlled web research, AI evaluation,
+Git-backed source editing, and specialized least-privilege agents as the MiniAI
+capability path. Expanded observability, self-healing, MiniBase object storage,
+MiniVault, off-node disaster recovery, installer/productization, and multi-node
+ReactorLab follow. See `ROADMAP.md` for official phase numbers.
 
 Future capabilities require explicit authorization and must not be described as
 implemented.
