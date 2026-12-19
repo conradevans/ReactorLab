@@ -1,9 +1,10 @@
 # ReactorLab Engineering Context
 
-Last major handoff update: November 17, 2026
+Last major handoff update: December 19, 2026
 
-Latest execution status: section 153 supersedes earlier phase/checkpoint status.
-Phase 4D1 is deployed with PARTIAL acceptance, not complete. Phase 4D2 is unstarted.
+Latest execution status: section 154 supersedes all earlier Phase 4D1 checkpoint
+status. Phase 4D1 is COMPLETE, deployed, live-proven, and integrity-audited.
+Phase 4D2 is the exact next milestone; it is unstarted and unauthorized.
 
 This document is the canonical engineering handoff for the entire ReactorLab platform.
 
@@ -4322,12 +4323,12 @@ MiniAI candidate commit:
 fix: harden action failure and reconciliation
 ```
 
-Phase 4D1 is implemented locally but is NOT COMPLETE. Production deployment
-and live acceptance remain pending administrator authentication. The Dell was
-checked read-only and still runs the prior `b55e4a2` baseline. Sudo requires a
-password. A verified candidate and guarded backup/install helpers are staged
-privately under `/tmp/miniai-phase4d1-87cd296`; no service restart, production
-database migration, or live canary mutation has occurred at this checkpoint.
+At this historical checkpoint, Phase 4D1 was implemented locally but was NOT
+COMPLETE. Production deployment and live acceptance were pending administrator
+authentication. The Dell had been checked read-only and still ran the prior
+`b55e4a2` baseline. A verified candidate and guarded backup/install helpers were
+staged privately under `/tmp/miniai-phase4d1-87cd296`; no service restart,
+production database migration, or live canary mutation had occurred.
 
 Durable design facts in the candidate:
 
@@ -4370,15 +4371,16 @@ READY FOR PRODUCTION VERIFICATION
 
 No implementation changed after its passing local verification. The exact
 remaining production steps are recorded in `PRODUCTION_VERIFICATION.md`.
-Phase 4D1 is not yet complete. Phase 4D2 remains unstarted.
+At that checkpoint, Phase 4D1 was not yet complete and Phase 4D2 was unstarted.
 
 ---
 
-# 153. Phase 4D1 Production Acceptance Checkpoint — November 17, 2026
+# 153. Historical Phase 4D1 Production Acceptance Checkpoint — November 17, 2026
 
-This section supersedes the execution boundary and current-status statements in
-section 152. The earlier text is preserved as handoff history, not an instruction
-to redeploy or repeat tests. Status: PARTIAL; Phase 4D1 is not marked complete.
+At the time, this section superseded the execution boundary and current-status
+statements in section 152. The earlier text is preserved as handoff history, not
+an instruction to redeploy or repeat tests. Status at this checkpoint was
+PARTIAL; Phase 4D1 had not yet been marked complete.
 
 The user ran the password-protected deployment helper and explicitly authorized
 resuming bounded production acceptance. Deployed MiniAI implementation:
@@ -4437,10 +4439,9 @@ and no retry; all 9 frontend tests pass. No implementation changed after the
 deployed artifact's verification, so unchanged Go suites were not repeated.
 
 The exact fresh assistant suggestion -> Confirm only -> separate Execute -> UI
-reload live regression remains unproven. Earlier Phase 4C fixtures and automated
-confirmation/execution separation still pass, but the direct-user success is not
-misrepresented as that live proof. Investigate or explicitly review the observed
-model/stream reliability limitation before accepting Phase 4D1. No evidence
+reload live regression remained unproven at this checkpoint. Earlier Phase 4C
+fixtures and automated confirmation/execution separation still passed, but the
+direct-user success was not misrepresented as that live proof. No evidence
 validation, authentication, executor scope, or policy was weakened.
 
 Only MiniAI source/tests/documentation and ReactorLab platform documentation
@@ -4473,8 +4474,154 @@ the current schema-v4 database. It cannot create a replacement baseline, restore
 data, migrate, or write records. Missing originals cause a failure.
 
 The staged checksum matched. An unprivileged run failed closed on baseline
-permissions; sudo requires the user's password. The privileged check was
-requested, and its result remains pending. The exact command is in
-`PRODUCTION_VERIFICATION.md`. No deployment, restart, database reset, historical
-record recreation, or repeated live mutation test was performed for this recovery.
-Phase 4D1 remains PARTIAL; Phase 4D2 has not started.
+permissions; sudo required the user's password. At this historical checkpoint,
+the privileged result was still pending. No deployment, restart, database reset,
+historical-record recreation, or repeated live mutation test was performed for
+the helper recovery. Phase 4D1 was still PARTIAL at this checkpoint. Section 154
+records the later reliability deployment, live acceptance, and final audit that
+supersede this status.
+
+---
+
+# 154. Phase 4D1 Final Acceptance and Closure — December 18/19, 2026
+
+This section supersedes the current-status and remaining-work statements in
+sections 152 and 153. Those sections remain only as historical evidence of the
+candidate and partial-acceptance checkpoints.
+
+```text
+Phase 4D1
+Action failure, ambiguity, reconciliation, and recovery hardening
+COMPLETE + DEPLOYED + LIVE PROVEN + INTEGRITY AUDITED
+```
+
+## Final reliability implementation
+
+The original Phase 4D1 implementation remained intact. Three reviewed MiniAI
+reliability commits closed the acceptance findings without widening action
+capabilities or weakening safety controls:
+
+- `ad4d7c7` hardened application/restart routing and evidence-reference
+  validation diagnostics;
+- `fb122f4` corrected routing precedence and completed strict diagnostic
+  regression coverage;
+- `b560a99` moved the empty-reference limitation before model invocation and
+  power-lease acquisition so UI/SSE telemetry reports zero reasoner calls.
+
+The exact deployed commit is:
+
+```text
+b560a994e0b04682d8206d99e7fd6636e07f3b3f
+fix: correct empty-reference inference telemetry
+
+Linux amd64 binary SHA-256:
+2b03633028ce8bc45bad30ef2f367b818141a144993ee13af54f54b9786db1bc
+```
+
+The controlled deployment verified a clean pinned checkout, candidate checksum
+and build metadata, and preserved the previous binary plus a consistent SQLite
+backup created through Python's SQLite backup API. The timestamped checkpoint,
+database backup, preservation manifest, and candidate were checksum-verified.
+Only `miniai.service` was restarted. MiniDeploy, MiniBase, ReactorLab, Ollama,
+Docker, authentication, and the disposable canary remained healthy. No database
+restore or rollback occurred.
+
+## Live Qwen and routing regression proof
+
+Two read-only Qwen3 8B primary regressions against
+`miniai-restart-canary` passed validation with Medium confidence:
+
+- `Is the application miniai-restart-canary healthy?` selected
+  `application_current_status`, resolved the application, correctly reported it
+  healthy, and proposed no restart.
+- The explicit current-health and restart-need assessment also selected
+  `application_current_status`, retained application evidence, correctly
+  concluded that no restart was needed, and proposed no action.
+
+The final stopped-canary investigation selected
+`application_performance_investigation`, performed four evidence reads,
+validated successfully, and produced the expected assistant-generated restart
+proposal. This demonstrated the routing-precedence correction and closed the
+evidence-reference rejection found during the November/December investigation.
+
+## Confirm, Execute, and reload proof
+
+The disposable canary container before the test was:
+
+```text
+be428f2dc3b843caa99e74ae7552871f4091a9ea9c4b5ac76e673411939b6204
+```
+
+It was intentionally stopped once. Confirm changed the UI to
+`RESTART AUTHORIZED`, stated that execution had not occurred, and exposed the
+separate Execute control. Docker still showed that same container stopped with
+unchanged timestamps and `restart_count=0`. This is the required live proof that
+Confirm is not Execute.
+
+One separate Execute changed the durable action to `RESTART COMPLETED` and
+successfully restarted the same container, not a replacement. Its new start was:
+
+```text
+2026-12-19T03:26:59.597283978Z
+```
+
+Browser reload preserved the completed state, did not restore the Execute
+button, left the container ID and start timestamp unchanged, and caused no
+second restart. Reload and reconciliation remained read-only.
+
+The November definitive-failure and duplicate-execution proofs remain part of
+acceptance: a verified absent target produced durable `failed` /
+`upstream_rejected`; GET recovered the audit outcome after a gateway HTML 502;
+duplicate Execute returned conflict without adding an event or dispatch; and the
+real canary was not affected by that failure test.
+
+## Final privileged database audit
+
+The privileged read-only audit passed against both the original Phase 4D1
+baseline and the December reliability-deployment preservation manifest. It
+printed no private rows, prompts, credentials, or model output.
+
+```text
+result: PASS
+source commit: b560a994e0b04682d8206d99e7fd6636e07f3b3f
+running binary SHA-256: 2b03633028ce8bc45bad30ef2f367b818141a144993ee13af54f54b9786db1bc
+schema version: 4
+SQLite integrity: ok
+foreign-key violations: 0
+original historical fixtures preserved: 5
+final History entries: 32
+final action proposals: 8
+final action events: 25
+```
+
+Relative to the reliability deployment baseline, the database contains exactly
+three new successful investigations, one expected assistant-generated canary
+restart proposal, and its four expected audit events:
+
+- History `+3`;
+- action proposals `+1`;
+- action events `+4`;
+- two valid `application_current_status` Qwen3 8B primary investigations at
+  Medium confidence;
+- one valid `application_performance_investigation` Qwen3 8B primary
+  investigation at Medium confidence.
+
+All baseline rows remained present and hash-identical. The new action sequence
+is exactly proposal, Confirm, execution start, and execution success.
+
+## Closure boundary and remaining limitation
+
+Production ambiguity was intentionally not induced because disrupting
+MiniDeploy or networking would add risk without improving deterministic
+coverage. Integration tests continue to prove that post-dispatch response loss
+remains unknown, survives reopen/GET/History/UI restoration, does not retry a
+mutation, and is not inferred from current target state.
+
+No evidence validator, authentication boundary, application identity safeguard,
+action authorization, Confirm/Execute separation, at-most-once dispatch,
+GET-only reconciliation, or durable audit invariant was weakened. No new action
+type was added. The completed mutation tests must not be repeated merely to
+reproduce evidence.
+
+Phase 4D1 is complete. Phase 4D2, Action observability and recovery UX, is the
+exact next roadmap milestone. It has not started and requires new authorization.

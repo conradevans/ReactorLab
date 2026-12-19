@@ -1,137 +1,139 @@
 # Phase 4D1 Production Verification
 
-Status: PARTIAL production acceptance, November 17, 2026. The implementation is
-deployed and the canary is healthy. Phase 4D1 is not marked complete; Phase 4D2
-has not started.
+Status: **COMPLETE**, December 19, 2026. Development, deployment, live
+acceptance, and the final privileged read-only integrity audit have passed.
+Phase 4D2 has not started and requires separate authorization.
 
-## Current execution boundary
+## Final implementation and deployment
 
-The user explicitly resumed bounded production verification after running the
-password-protected deployment helper. This supersedes the earlier overnight
-stop. No authentication was weakened. Bounded mutations are now finished; do
-not repeat the reference procedure below just to reproduce this report.
+The reliability correction was delivered as three reviewed MiniAI commits:
 
-## Current verified production results
+- `ad4d7c7` — harden investigation routing and evidence-reference diagnostics;
+- `fb122f4` — correct routing precedence and complete diagnostic coverage;
+- `b560a99` — correct empty-reference inference telemetry before model use.
 
-- Dell checkout and installed binary matched implementation commit `87cd296`
-  and the SHA-256 below. MiniAI remained active with PID 619905 and healthy.
-- Schema migrated from v3 to v4. The user's deployment output confirmed SQLite
-  integrity/foreign-key checks and every pre-existing proposal/event/History row
-  hash were preserved, including all five historical action fixtures. Baseline
-  counts at deployment were 5 proposals / 15 events / 23 History entries.
-- Unauthenticated action GET returned 401; authenticated GET used `no-store`.
-- The missing target was independently verified absent before execution.
-  `action_34837674e3c5a8c38a90c852484419e3` became `failed`, with outcome
-  `failed`, category `upstream_rejected`, start `19:48:30.672077419Z`, completion
-  `19:48:30.673307051Z`, and three ordered events (policy, start, failure).
-  The public Execute request returned 502 with HTML rather than origin JSON;
-  GET recovered the durable result. A duplicate Execute returned 409 and changed
-  no action/event values. The real canary remained running and unchanged during
-  this test.
-- The canary was then stopped once for the assistant-flow regression. Four
-  investigations created no action: two validated-answer rejections, one
-  legacy/generic truncated answer, and one canceled network stream. No unsafe
-  proposal was fabricated and the evidence validator was not relaxed.
-- To leave the fixture healthy and verify the deployed success path, one normal
-  direct-user action was created: `action_9bf4f2176b9315bce25d727e2836f953`.
-  Creation left the canary stopped. Separate Execute returned 200 / `succeeded`,
-  start `19:59:32.014636274Z`, completion `19:59:32.168783111Z`, and three events
-  (policy, start, success). Execute and GET were identical. A duplicate returned
-  409 without changing events.
-- The same container `be428f2dc3b843caa99e74ae7552871f4091a9ea9c4b5ac76e673411939b6204`
-  was running with new start `2026-11-17T19:59:32.047913331Z`; its actual loopback
-  port 8082 returned the static `MiniAI Restart Canary` / `Healthy.` page.
-- API History contained 27 entries with no further page: precisely four new
-  investigations. All four had zero actions. The two explicit test actions add
-  six events; expected final table totals are therefore 7 proposals / 21 events /
-  27 History entries, subject to the protected-database final check below.
-- Historical action/event GET snapshots matched exactly after the live tests.
-  No historical fixture was deleted or normalized.
-- Both new test records were opened and reloaded in the browser. Subsequent
-  authenticated GET comparisons showed identical action values and event chains;
-  the canary's start timestamp did not change.
-
-## Remaining acceptance and explicit limitations
-
-1. A fresh assistant suggestion -> Confirm only (still stopped) -> separate
-   Execute -> successful UI reload live sequence remains unproven. Automated
-   coverage and earlier Phase 4C historical evidence are intact, but the live
-   direct-user test is not a substitute for this exact sequence. Resolve or
-   explicitly review the model/stream reliability limitation before marking
-   Phase 4D1 complete. Do not silently broaden the phase into a reasoner redesign.
-2. The final protected-database read-only hash/integrity check was requested from
-   the user because sudo requires their password. Deployment-time full hashes
-   passed; subsequent API comparisons cover all five existing actions/events.
-   On November 19, the user reported that the temporary Dell helper had gone.
-   The original helper survived on the Mac. Its hashing format was retained in
-   a [read-only replacement](ops/phase4d1_audit_readonly.py), which has no baseline
-   creation, migration, restore, or write mode. It first requires the saved
-   `audit-before.json` to match the retained `miniai-v3.db`, then compares the
-   live database against those original hashes. Missing originals cause failure,
-   not creation of a substitute baseline.
-
-   The replacement was staged in a private persistent directory on the Dell;
-   local and staged SHA-256 both match:
-
-   ```text
-   5823986a721013ca3def4290bcb054106cfabe1b1cffcb2da21bac61a164b3b4
-   ```
-
-   Five focused local tests passed, including original hash-format compatibility,
-   unchanged files on a successful fixture check, historical-row tampering,
-   replacement-baseline rejection, and no creation of missing files. An
-   unprivileged Dell run failed closed at the protected baseline. Sudo still
-   requires the user's password. Do not claim the final database verification
-   passed until the privileged output is received:
-
-   ```sh
-   ssh -t mini-server 'sudo /usr/bin/python3 -I -B /home/conradevans/phase4d1-verification/audit-readonly-5823986a7210.py'
-   ```
-
-   The helper prints only integrity status, schema versions, baseline digest,
-   counts/deltas, and preservation results, not row contents or credentials.
-   No redeployment, service restart, database reset, historical-record recreation,
-   or repeat live mutation test occurred during this helper recovery.
-
-Ambiguity was intentionally not induced live: there is no safe deterministic
-production fixture, and disrupting MiniDeploy/networking would create needless
-risk. Passing local integration tests cover real post-dispatch response loss,
-database reopen, GET/History/UI restoration, no repeated POST, and no inference
-of causation from a running target. Unknown may remain unknown permanently.
-
-## Verified candidate
+The deployed source and executable are:
 
 ```text
 Repository: MiniAI
-Commit: 87cd2968fefe5931e257ae6686acde4ccec24927
-Message: fix: harden action failure and reconciliation
+Branch at review: fix/phase-4d1-reliability
+Source commit: b560a994e0b04682d8206d99e7fd6636e07f3b3f
 Platform: linux/amd64, CGO_ENABLED=0
-Binary SHA-256:
-960406fa507f5aaf046e4d44313231dac11104896cf0bb1af76d4ba6f8565b76
+Running binary SHA-256:
+2b03633028ce8bc45bad30ef2f367b818141a144993ee13af54f54b9786db1bc
 ```
 
-Local validation passed against this implementation:
+The controlled December 18/19 deployment verified the exact clean source
+revision, candidate build metadata, installed and running checksums, and a
+timestamped recovery checkpoint. The prior binary and a consistent SQLite
+backup created through Python's backup API were preserved and checksum-verified.
+The preservation manifest, schema, historical rows, service health,
+authentication boundary, and dependent services all passed. Only
+`miniai.service` was restarted; no database restore or rollback occurred.
 
-- full MiniAI `go test -count=1 ./...`;
-- full MiniAI `go test -race ./...`;
-- `go vet ./...`;
-- `node --test frontend_action_controls_test.js frontend_action_app_test.js`
-  (8 tests at implementation commit; 9 after the gateway-error regression);
-- JavaScript syntax checks and `git diff --check`;
-- Linux cross-build with the candidate revision and `vcs.modified=false`.
+## Reliability and routing acceptance
 
-Self-review covered dispatch count, confirmation/execution separation, GET-only
-refresh, authentication, target binding, restoration, concurrent completion,
-safe error serialization, migration preservation, and the unchanged closed
-executor catalog. An unclassified executor error no longer falsely establishes
-definitive failure; it conservatively records unknown.
+Two post-deployment read-only Qwen regressions passed against the disposable
+`miniai-restart-canary` application:
 
-## Reference procedure from the pre-deployment handoff
+1. `Is the application miniai-restart-canary healthy?` selected Application
+   status, resolved the correct target, used Qwen3 8B primary once, validated
+   successfully, reported the application healthy, and proposed no restart.
+2. The explicit health/restart assessment selected Application status, retained
+   the correct application evidence, validated successfully, correctly reported
+   that no restart was needed, and proposed no action.
+
+The final acceptance investigation asked why the stopped canary was not running
+and whether a restart was appropriate. It selected Application performance,
+performed four evidence reads, used Qwen3 8B primary, validated successfully,
+and produced the expected assistant-generated restart proposal. This closes the
+November model/evidence-reference limitation without weakening the evidence
+validator or accepting fabricated references.
+
+## Live confirmation, execution, and reload proof
+
+The disposable canary was intentionally stopped once. Its container identity
+before the test was:
+
+```text
+be428f2dc3b843caa99e74ae7552871f4091a9ea9c4b5ac76e673411939b6204
+```
+
+- Confirm changed the proposal to `RESTART AUTHORIZED`, explicitly stated that
+  execution had not occurred, and exposed the separate Execute control. Docker
+  still reported the same stopped container, unchanged timestamps, and
+  `restart_count=0`. This proves Confirm is not Execute.
+- One separate Execute completed successfully. The same container ID became
+  running with start timestamp `2026-12-19T03:26:59.597283978Z`; it was not
+  replaced or redeployed.
+- Browser reload preserved `RESTART COMPLETED`, did not restore the Execute
+  control, and left that exact container start timestamp unchanged. Reload was
+  read-only and did not dispatch a second restart.
+
+Earlier November acceptance remains valid evidence for the unhappy paths:
+
+- a verified absent target produced a durable definitive failure with safe
+  category `upstream_rejected`;
+- GET recovered the durable failure after the public gateway returned HTML;
+- duplicate Execute returned conflict without another event or dispatch;
+- the real canary was untouched during the failure test;
+- a prior successful direct-user canary restart also retained its exact event
+  chain across GET and browser reload.
+
+## Final privileged read-only audit
+
+The final audit passed against both the original Phase 4D1 baseline and the
+December reliability-deployment preservation manifest. It printed no private
+row content.
+
+```text
+result: PASS
+schema version: 4
+SQLite integrity: ok
+foreign-key violations: 0
+original historical fixtures preserved: 5
+final History entries: 32
+final action proposals: 8
+final action events: 25
+```
+
+Relative to the reliability deployment baseline, the final state contains
+exactly three new successful investigations, one expected assistant-generated
+restart proposal, and its four expected events:
+
+- History: `+3`;
+- action proposals: `+1`;
+- action events: `+4`;
+- two `application_current_status` investigations, valid, Qwen3 8B primary,
+  Medium confidence;
+- one `application_performance_investigation`, valid, Qwen3 8B primary, Medium
+  confidence.
+
+All baseline rows remained present and hash-identical. The final action audit is
+the expected proposal -> Confirm -> execution-start -> execution-success chain.
+Authentication remained enforced with unauthenticated administrator access
+returning 401 and `Cache-Control: no-store`.
+
+## Explicit limitations and safety boundary
+
+Production ambiguity was intentionally not induced because disrupting
+MiniDeploy or networking would create unnecessary risk. Passing deterministic
+integration coverage proves post-dispatch response loss remains unknown,
+survives database reopen and GET/History/UI restoration, never retries mutation,
+and never treats current target state as causal proof.
+
+No authentication, evidence validation, action authorization, target identity,
+Confirm/Execute separation, at-most-once dispatch, GET-only reconciliation, or
+durable audit safeguard was weakened. Do not repeat the completed mutation tests
+solely to reproduce this report. Phase 4D2 is the exact next roadmap milestone,
+but it remains unstarted and unauthorized.
+
+## Historical reference procedure from the pre-deployment handoff
 
 This records the original procedure, not an instruction to repeat completed
-deployment or mutation steps. Current results and the actual remaining work
-are above. The implementation binary has not changed after deployment; the
-follow-up change adds only a frontend regression test and documentation.
+deployment or mutation steps. The final status and completion evidence are
+above. Statements below describe the earlier handoff and must not be treated as
+current instructions.
 
 ### 1. Revalidate the deployment target
 

@@ -1,6 +1,6 @@
 # ReactorLab Roadmap
 
-Status: verified roadmap position as of November 17, 2026.
+Status: verified roadmap position as of December 19, 2026.
 
 [`REACTORLAB_CONTEXT.md`](REACTORLAB_CONTEXT.md) is the master narrative.
 Listing a phase here does not authorize implementation.
@@ -23,6 +23,9 @@ Completed foundation:
 - Phase 4B narrow restart executor and controlled execution.
 - Phase 4C assistant suggestions, semantic eligibility, action UI, reload
   safety, and live canary proof.
+- Phase 4D1 action failure, ambiguity, reconciliation, recovery hardening,
+  reliability corrections, deployment, live assistant acceptance, and final
+  integrity audit.
 
 ```text
 Phase 4C2
@@ -35,7 +38,7 @@ COMPLETE + LIVE PROVEN
 ```text
 Phase 4D1
 Action failure, ambiguity, reconciliation, and recovery hardening
-DEPLOYED / PARTIAL ACCEPTANCE / NOT YET COMPLETE
+COMPLETE + DEPLOYED + LIVE PROVEN
 ```
 
 Primary repository: MiniAI. Dependencies: MiniDeploy restart and ReactorLab
@@ -53,17 +56,27 @@ Acceptance intent:
 - safe outcome, category, timing, and reconciliation facts are auditable;
 - bounded canary proof validates unhappy paths.
 
-Deployed commit `87cd2968fefe5931e257ae6686acde4ccec24927` implements durable
-outcomes and GET/History/UI restoration, with schema v4 migration and passing
-full Go, race, vet, and frontend tests. Following explicit authorization, live
-definitive failure and direct-user canary restart passed. Four bounded read-only
-investigations produced no valid assistant proposal, so fresh assistant
-confirmation/execution live acceptance remains unproven. No validator or
-authentication bypass was introduced. The canary is healthy.
-Evidence and the remaining steps are in
-[`PRODUCTION_VERIFICATION.md`](PRODUCTION_VERIFICATION.md). Phase 4D1 is not
-marked complete. Phase 4D2 is the next proposed milestone only after 4D1 is
-accepted and new authorization is given; it has not started.
+The original `87cd296` hardening established durable outcomes and
+GET/History/UI restoration with schema v4. Reliability commits `ad4d7c7`,
+`fb122f4`, and `b560a99` then corrected evidence-reference diagnostics,
+application/restart routing precedence, and empty-reference telemetry. Reviewed
+commit `b560a994e0b04682d8206d99e7fd6636e07f3b3f` is deployed as Linux amd64
+binary SHA-256
+`2b03633028ce8bc45bad30ef2f367b818141a144993ee13af54f54b9786db1bc`.
+
+Two read-only Qwen application-status regressions and the fresh assistant
+restart flow passed. Live proof covers assistant proposal, Confirm without
+execution, separate Execute, same-container restart, and read-only reload.
+Earlier definitive-failure and duplicate-Execute proofs remain valid. The final
+privileged audit passed schema v4 integrity, foreign keys, five historical
+fixtures, and all preserved row hashes, with final totals of 32 History entries,
+8 proposals, and 25 events. Production ambiguity was intentionally not induced.
+No validator, authentication, authorization, or action safety boundary was
+weakened. Full evidence is in
+[`PRODUCTION_VERIFICATION.md`](PRODUCTION_VERIFICATION.md).
+
+Phase 4D2, Action observability and recovery UX, is the exact next roadmap
+milestone. It has not started and is not authorized by Phase 4D1 closure.
 
 ## Future roadmap
 
@@ -94,8 +107,8 @@ accepted and new authorization is given; it has not started.
 - Fix MiniDeploy's macOS temporary-path assertion.
 - Add a Darwin-compatible MiniBase build boundary or explicitly require Linux.
 - Add a current MiniAI architecture/roadmap entry point.
-- Investigate bounded live model/stream reliability findings without weakening
-  evidence validation; these currently prevent fresh assistant-flow acceptance.
+- Continue ordinary monitoring of model/stream reliability without weakening
+  evidence validation; the Phase 4D1 acceptance regressions now pass.
 
 These require separate authorization if implementation is involved.
 
@@ -108,5 +121,5 @@ The subsequent implementation task explicitly authorized:
 Phase 4D1
 ```
 
-This authorization does not include Phase 4D2 or later. Completion of Phase 4D1
-requires a stop and user review before any later implementation.
+This authorization does not include Phase 4D2 or later. Phase 4D1 closure is a
+hard stop; obtain new authorization before any later implementation.
