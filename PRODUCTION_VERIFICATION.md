@@ -1,4 +1,105 @@
-# Phase 4D1 Production Verification
+# Phase 4D2 Production Verification
+
+Status: **COMPLETE**, December 20, 2026. Development, focused security review,
+controlled deployment, authenticated read-only production acceptance, and the
+final privileged preservation audit have passed.
+
+## Reviewed implementation and controlled deployment
+
+Phase 4D2 was delivered as two reviewed MiniAI commits:
+
+- `aa90951bb88b6ffc5c27f7e5a77d27a2f36ad584` — add action details,
+  durable execution timelines, post-action observation, and recovery UX;
+- `67cefaf9bc4f9d9f0880447bbd06227a1c3c809e` — harden observation and
+  execution-truth boundaries.
+
+The deployed source and executable are:
+
+```text
+Repository: MiniAI
+Branch at review: feat/phase-4d2-action-observability
+Source commit: 67cefaf9bc4f9d9f0880447bbd06227a1c3c809e
+Platform: linux/amd64, CGO_ENABLED=0
+Running binary SHA-256:
+795d6a543ed458422b12023ec088f2ce0f4691c28265f25d2c9f7543ab659f9f
+```
+
+The controlled deployment reverified the exact source and candidate checksum,
+created checksum-verified binary and SQLite backups, installed only the reviewed
+MiniAI binary, and restarted only `miniai.service`. The new service passed its
+startup and health checks without rollback. The database remained at schema
+version 4; Phase 4D2 required no schema migration, row rewrite, or database
+restore.
+
+## Authenticated read-only acceptance
+
+Production acceptance used existing durable records and performed 75
+authenticated `GET` requests plus the one required `HEAD` rejection check. It
+made zero mutating requests and did not create, confirm, execute, cancel, or
+reconcile an action.
+
+The acceptance run proved:
+
+- authenticated action, ordered event/timeline, and target-observation reads;
+- `HEAD` rejection with HTTP 405 and `Allow: GET`;
+- `Cache-Control: no-store` on every tested response;
+- durable target binding: request input could not substitute another target;
+- detail expansion, timeline loading, action refresh, observation refresh, and
+  page reload remained GET-only;
+- current target observation remained separate from the durable execution
+  outcome and could not relabel or mutate it;
+- served frontend assets matched the reviewed source and the DOM harness covered
+  successful, failed, unknown, and cancelled presentation states;
+- safe rendering, no retry/redispatch path, and continued Confirm/Execute
+  separation.
+
+Production contained successful, failed, and cancelled records, but no unknown
+record and no failed record whose durable target was currently running. Those
+two execution-truth combinations were therefore not manufactured in production;
+passing deterministic Go and DOM regression tests remain their proof. Browser
+control was unavailable in the Dell SSH environment, so served-asset, DOM,
+authenticated API, and database verification provided the automated acceptance
+evidence rather than a visual browser run.
+
+The temporary Cloudflare Access assertion file used for authenticated acceptance
+was removed after the run.
+
+## Final privileged read-only audit
+
+The final audit passed without enabling database writes or printing private row
+contents:
+
+```text
+result: PASS
+source commit: 67cefaf9bc4f9d9f0880447bbd06227a1c3c809e
+schema version: 4
+schema SHA-256: c9066d64756afff0172cf98fc60694d69700152baf8e5b02ee163a06dc5cb7be
+SQLite integrity: ok
+foreign-key violations: 0
+protected table hashes unchanged: 9
+original Phase 4D1 fixtures preserved: 5
+History entries: 32
+action proposals: 8
+action events: 25
+```
+
+The action/event/history totals and all protected table hashes were unchanged
+from the pre-deployment checkpoint. No authentication, durable target binding,
+action authorization, Confirm/Execute separation, at-most-once dispatch,
+GET-only reconciliation, execution-truth, or audit-history safeguard was
+weakened.
+
+Phase 4D2 is complete. Phase 4D3, Second narrow typed action, is the exact next
+roadmap milestone. The action remains unselected, and this completion does not
+authorize its selection or implementation.
+
+---
+
+# Historical Phase 4D1 Production Verification
+
+This section preserves the Phase 4D1 closure record as it stood on December 19.
+Its forward-looking Phase 4D2 status is superseded by the completed Phase 4D2
+record above.
 
 Status: **COMPLETE**, December 19, 2026. Development, deployment, live
 acceptance, and the final privileged read-only integrity audit have passed.

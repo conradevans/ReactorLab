@@ -1,6 +1,6 @@
 # ReactorLab Roadmap
 
-Status: official Roadmap V2 ordering as of December 19, 2026.
+Status: official Roadmap V2 ordering as of December 20, 2026.
 
 [`REACTORLAB_CONTEXT.md`](REACTORLAB_CONTEXT.md) is the master narrative.
 Listing a phase here does not authorize implementation.
@@ -44,44 +44,45 @@ Completed foundation:
   safety, and live canary proof.
 - Phase 4D1 failure, ambiguity, reconciliation, recovery hardening, reliability
   corrections, deployment, live assistant acceptance, and final integrity audit.
+- Phase 4D2 action details, durable execution timelines, bounded post-action
+  observation, recovery guidance, controlled deployment, authenticated
+  read-only production acceptance, and final preservation audit.
 
 ```text
 Phase 4D1
 Action failure, ambiguity, reconciliation, and recovery hardening
 COMPLETE + DEPLOYED + LIVE PROVEN + INTEGRITY AUDITED
+
+Phase 4D2
+Action observability and recovery UX
+COMPLETE + DEPLOYED + READ-ONLY ACCEPTED + INTEGRITY AUDITED
 ```
 
 The verified implementation and production evidence are recorded in
-[`PRODUCTION_VERIFICATION.md`](PRODUCTION_VERIFICATION.md). The December 19
-roadmap revision changes future priority and numbering only; it does not alter
-completed implementation or acceptance facts.
+[`PRODUCTION_VERIFICATION.md`](PRODUCTION_VERIFICATION.md). Phase 4D2 added no
+schema migration or new action kind. The December 19 roadmap revision changes
+future priority and numbering only; it does not alter completed implementation
+or acceptance facts.
 
 ## Exact next milestone
 
 ```text
-Phase 4D2
-Action observability and recovery UX
+Phase 4D3
+Second narrow typed action
 UNSTARTED + REQUIRES EXPLICIT AUTHORIZATION
 ```
 
-Phase 4D2 must stay focused on making durable action state operationally clear:
-
-- action details;
-- execution timeline;
-- failure categories;
-- timestamps and duration;
-- reconciliation state;
-- post-action observations;
-- safe recovery guidance.
-
-It must not expand into unrelated UI polishing.
+Phase 4D3 may add one additional real typed infrastructure action to demonstrate
+that the action architecture is extensible beyond restart. The action has not
+been selected. Phase 4D2 completion does not authorize selection or
+implementation.
 
 ## Phase 4 — Finish the MiniAI action foundation
 
 | Phase | Planned outcome | Status |
 |---|---|---|
 | 4D1 | Failure, ambiguity, reconciliation, and recovery hardening | Complete |
-| 4D2 | Action observability and recovery UX | Unstarted |
+| 4D2 | Action observability and recovery UX | Complete |
 | 4D3 | Second narrow typed action | Unstarted |
 
 Phase 4D3 adds one additional real typed infrastructure action to demonstrate
@@ -288,7 +289,7 @@ remain substantially simpler and more inspectable than Kubernetes.
 
 | Phase | Outcome | Status |
 |---|---|---|
-| 4D2 | Action observability and recovery UX | Unstarted |
+| 4D2 | Action observability and recovery UX | Complete |
 | 4D3 | Second narrow typed action | Unstarted |
 | 5 | Conversational GitHub repository deployment | Future |
 | 6 | Preview deployments | Future |
@@ -346,6 +347,6 @@ These require separate authorization if implementation is involved.
 
 ## Authorization rule
 
-This Roadmap V2 revision is documentation only. It does not authorize Phase
-4D2, 4D3, Phase 5, or anything later. Completion of one phase never grants
-authority to begin the next.
+This closure update is documentation only. It does not authorize Phase 4D3,
+Phase 5, or anything later. Completion of one phase never grants authority to
+begin the next.

@@ -1,11 +1,12 @@
 # ReactorLab Engineering Context
 
-Last major handoff update: December 19, 2026
+Last major handoff update: December 20, 2026
 
-Latest execution status: section 154 supersedes all earlier Phase 4D1 checkpoint
-status. Phase 4D1 is COMPLETE, deployed, live-proven, and integrity-audited.
-Section 155 defines the official Roadmap V2 order. Phase 4D2 is the exact next
-milestone; it is unstarted and unauthorized.
+Latest execution status: section 156 supersedes earlier current-status text.
+Phase 4D2 is COMPLETE, deployed, read-only accepted in production, and
+integrity-audited. Section 155 defines the official Roadmap V2 order. Phase 4D3,
+Second narrow typed action, is the exact next milestone; the action is unselected
+and implementation is unauthorized.
 
 This document is the canonical engineering handoff for the entire ReactorLab platform.
 
@@ -4804,3 +4805,102 @@ planning must use Roadmap V2.
 This revision authorizes documentation restructuring only. It does not authorize
 implementation of Phase 4D2, Phase 4D3, Phase 5, or anything later. Completing
 one phase never grants authority to begin the next.
+
+---
+
+# 156. Phase 4D2 Final Closure — December 20, 2026
+
+This section supersedes earlier current-status statements that describe Phase
+4D2 as unstarted. Historical Phase 4D1 evidence and the Roadmap V2 reordering
+above remain valid and are not instructions to repeat completed tests.
+
+## Reviewed implementation
+
+Phase 4D2 Action observability and recovery UX was delivered in MiniAI by:
+
+- implementation commit `aa90951bb88b6ffc5c27f7e5a77d27a2f36ad584`;
+- hardening commit `67cefaf9bc4f9d9f0880447bbd06227a1c3c809e`.
+
+The change added compact expandable action details, authoritative durable-event
+timelines, safe failure/recovery guidance, and a narrowly scoped authenticated
+read-only observation for the target bound to a durable restart action. Current
+target state remains supplementary operational evidence and cannot rewrite,
+reinterpret, or manufacture the durable execution outcome. There is no retry
+control or automatic redispatch.
+
+No schema migration, new `ActionKind`, new executor, generic observation
+capability, or Phase 4D3 behavior was introduced. Existing authentication,
+identity, authorization, Confirm/Execute separation, at-most-once dispatch,
+GET-only reconciliation, and durable audit boundaries remain intact.
+
+## Controlled deployment
+
+The exact reviewed source commit
+`67cefaf9bc4f9d9f0880447bbd06227a1c3c809e` was built for Linux amd64 and
+deployed through the guarded MiniAI-only procedure. The running executable
+SHA-256 is:
+
+```text
+795d6a543ed458422b12023ec088f2ce0f4691c28265f25d2c9f7543ab659f9f
+```
+
+The procedure preserved and verified the prior executable and a consistent
+SQLite backup, restarted only `miniai.service`, and passed startup and health
+checks. No rollback or database restore occurred. The database remained at
+schema version 4.
+
+## Authenticated read-only production acceptance
+
+Automated acceptance performed 75 authenticated `GET` requests and one required
+`HEAD` rejection check, with zero mutating requests. It verified:
+
+- action detail, durable event/timeline, and target-observation endpoints;
+- HTTP 405 for `HEAD`, with `Allow: GET`;
+- `Cache-Control: no-store` on all tested responses;
+- target identity bound to the durable action rather than request input;
+- detail expansion, timeline loading, action refresh, observation refresh, and
+  reload as GET-only behavior;
+- execution outcome kept separate from current target observation;
+- served frontend assets matching the reviewed source;
+- safe DOM rendering and successful, failed, unknown, and cancelled UX through
+  deterministic DOM coverage;
+- terminal and uncertain actions never regaining Execute or exposing Retry.
+
+Production provided successful, failed, and cancelled durable records. It did
+not contain an unknown record or a failed record targeting an application that
+was currently running. Those execution-truth combinations were intentionally
+not manufactured; deterministic Go and DOM regression tests remain their proof.
+Browser control was unavailable in the Dell SSH environment, so the served
+frontend, DOM harness, authenticated API, and database were verified directly.
+The temporary Cloudflare Access assertion file was removed after acceptance.
+
+## Final preservation audit
+
+The final privileged read-only audit returned `PASS`:
+
+```text
+source commit: 67cefaf9bc4f9d9f0880447bbd06227a1c3c809e
+running binary SHA-256: 795d6a543ed458422b12023ec088f2ce0f4691c28265f25d2c9f7543ab659f9f
+schema version: 4
+schema SHA-256: c9066d64756afff0172cf98fc60694d69700152baf8e5b02ee163a06dc5cb7be
+SQLite integrity: ok
+foreign-key violations: 0
+protected table hashes unchanged: 9
+original Phase 4D1 fixtures preserved: 5
+History entries: 32
+action proposals: 8
+action events: 25
+database write mode available: false
+private row contents printed: false
+```
+
+All protected table hashes and counts matched the pre-deployment checkpoint.
+The original Phase 4D1 fixtures and historical evidence remain preserved. No
+live action mutation was performed for Phase 4D2 acceptance.
+
+## Closure and authorization boundary
+
+Phase 4D2 is COMPLETE. Phase 4D3, Second narrow typed action, is the exact next
+Roadmap V2 milestone. No second action has been selected. This closure does not
+authorize selecting or implementing it, and it does not authorize Phase 5 or
+later work.
