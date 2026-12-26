@@ -88,10 +88,10 @@ There is no current multi-node scheduler, consensus layer, or service mesh.
 
 ## Known current limitations
 
-- Phase 4D1 durably records ambiguity and restores execution outcomes,
-  categories, and timestamps through GET/History. Its automated, live
-  assistant-suggestion, confirmation/execution, reload, and integrity acceptance
-  passed; see `PRODUCTION_VERIFICATION.md`.
+- Phase 4D3 durably records rollback dispatch reservations, precondition
+  failures, ambiguity, and execution outcomes through GET/History. Its
+  automated, live rollback, replay, cleanup, and integrity acceptance passed.
+  See `PRODUCTION_VERIFICATION.md`.
 - MiniDeploy restart has no durable operation identity proving causation.
 - Same-Dell backups do not protect against physical storage loss.
 - Some Linux-specific code/tests do not run cleanly on the Mac; see

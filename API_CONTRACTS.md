@@ -52,7 +52,7 @@ records authorization without executing. Reload and reconciliation use GET
 only. Execute requires a persisted, executable, authorized proposal and rejects
 duplicates.
 
-The deployed Phase 4D1 implementation's Execute, action GET, and History action
+The deployed action implementation's Execute, action GET, and History action
 GET share:
 
 ```text
@@ -60,6 +60,9 @@ execution_outcome = succeeded | failed | outcome_unknown
 failure_category  = upstream_unavailable | upstream_rejected |
                     timeout | invalid_response | internal_error
 ```
+
+Rollback additionally uses `precondition_changed` for a definitive
+pre-mutation identity mismatch.
 
 The API also exposes `execution_started_at`, `execution_completed_at`
 (confirmed results only), and `outcome_recorded_at` when an outcome event exists.
@@ -92,6 +95,16 @@ database state before container restart.
   failure: potentially ambiguous.
 
 MiniAI does not redirect or automatically retry ambiguity.
+
+### MiniAI to MiniDeploy rollback
+
+The private rollback contract exposes `GET /internal/miniai/deployments/{app}/rollback-plan`
+and `POST /internal/miniai/deployments/{app}/rollback`.
+The plan binds the current and previous `deployment_identity_v1` fingerprints.
+Execution revalidates both under MiniDeploy mutation serialization and returns
+`409 precondition_changed` before mutation when either binding is stale.
+MiniAI commits `execution_dispatch_reserved` before the POST and never
+automatically retries a reserved or ambiguous rollback.
 
 ### MiniDeploy and MiniBase
 

@@ -192,7 +192,7 @@ automated cross-agent handoff, approval flow, or dashboard.
   outside the runner. Provider output cannot grant approval.
 - Serve one lightweight dashboard on the Dell's loopback interface, reachable
   from the Mac through SSH local port forwarding. It should submit prompts,
-  show the active agent and current task, display selected models and
+  show the active agents and current task, display selected models and
   reasoning effort where supported, and surface available usage and quota,
   progress, results, errors, and approval requests. Let the operator approve
   or deny the specific pending step. Show unavailable provider data as

@@ -76,11 +76,10 @@ unsafe proposals and failed investigations remain audit evidence.
 
 - The Dell is a single-node trust domain.
 - MiniVault does not exist; current services protect their own secret files.
-- Phase 4D1 durably labels ambiguous action outcomes. Automated ambiguity tests
-  pass; no production outage was manufactured to induce ambiguity. Bounded live
-  failure/success tests retained administrator authentication and duplicate
-  protection. Fresh assistant-suggestion, separate Confirm/Execute, reload, and
-  final integrity acceptance passed without weakening safety boundaries.
+- Phase 4D3 durably labels ambiguous rollback outcomes and reserves dispatch
+  before transmission. Automated ambiguity tests pass. The bounded live proof
+  verified one rollback, rejected one replay, and preserved administrator
+  authentication, duplicate protection, and the final integrity boundary.
 - MiniDeploy restart has no durable operation ID for causal proof.
 - Same-Dell backups do not protect against physical storage loss.
 
