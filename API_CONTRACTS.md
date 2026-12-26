@@ -46,10 +46,11 @@ POST /api/admin/actions/{action-id}/cancel
 POST /api/admin/actions/{action-id}/execute
 ```
 
-Confirmation requires `{"confirm":true}`; cancel and execute require empty
-bodies. Confirm never executes. Reload/reconciliation use GET only. Only a
-persisted, executable, authorized restart proposal can execute, and duplicates
-conflict.
+Restart confirmation requires `{"confirm":true}`. Rollback also requires
+`"acknowledge_warning":true`. Cancel and Execute require empty bodies. Confirm
+records authorization without executing. Reload and reconciliation use GET
+only. Execute requires a persisted, executable, authorized proposal and rejects
+duplicates.
 
 The deployed Phase 4D1 implementation's Execute, action GET, and History action
 GET share:
@@ -117,11 +118,17 @@ attach/detach lifecycle routes to MiniBase.
 - Administrator namespaces are distinct and Access-protected.
 - Guest namespaces do not alias management routes.
 
+## Phase 4D3 rollback contract
+
+The second executable action, `rollback_deployment`, binds current and previous
+deployment identities and commits the dispatch reservation before contacting
+MiniDeploy. The
+[Phase 4D3 verification record](PRODUCTION_VERIFICATION.md#rollback-contract-and-execution-boundary)
+describes the preconditions and accepted execution boundary.
+
 ## Future roadmap contracts
 
-Not implemented: a second executable action, conversational repository
-deployment, preview lifecycle, MiniVault, or multi-node contracts. Phase 4D1's
-outcome projection is deployed and fully accepted. Roadmap V2 defines the
-official future order in `ROADMAP.md`. Future contracts must preserve bounded
-typed input, least privilege, explicit authorization, durable audit, and no
-blind retry.
+The [Roadmap V3 candidate](ROADMAP.md) describes planned repository deployment,
+preview lifecycle, MiniVault, and multi-node contracts. Future contracts must
+preserve bounded typed input, least privilege, explicit authorization, durable
+audit, and ambiguity-safe execution.

@@ -36,8 +36,9 @@ administrator identity.
 ### AI capability boundary
 
 MiniAI has no model-facing arbitrary shell, generic command executor, generic
-privileged HTTP mutation, or model-selected target IDs. Its only real executor
-is typed application restart through MiniDeploy.
+privileged HTTP mutation, or model-selected target IDs. The executable actions
+are typed application restart and preconditioned deployment rollback through
+MiniDeploy.
 
 Assistant suggestions require confirmation. Confirmation does not execute.
 Reload does not mutate. Ambiguous dispatch is not retried.
@@ -92,7 +93,10 @@ or authentication bypasses.
 
 ## Future roadmap security
 
-Planned, not current under Roadmap V2: bounded conversational repository
-deployment; preview isolation; untrusted web research; AI trustworthiness
-evaluation; Git-backed changes; least-privilege specialized agents; MiniVault;
-off-node encrypted recovery; and secure multi-node identity/enrollment.
+The [Roadmap V3 candidate](ROADMAP.md) covers planned repository deployment,
+preview isolation, MiniAI evaluation, installer and security hardening,
+MiniVault, off-host encrypted recovery, and secure multi-node enrollment.
+The [engineering orchestration milestone](ROADMAP.md#pre-phase-5-engineering-milestone)
+requires OS and outbound network isolation before live provider execution,
+operator approval for consequential operations, and a dashboard reachable
+from the Mac through SSH local port forwarding.

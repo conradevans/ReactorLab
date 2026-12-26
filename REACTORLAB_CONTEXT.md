@@ -1,12 +1,17 @@
 # ReactorLab Engineering Context
 
-Last major handoff update: December 25, 2026
+Last major handoff update: December 26, 2026
 
 Latest execution status: section 157 supersedes earlier current-status text.
 Phase 4D3 is COMPLETE. The live rollback succeeded, replay was rejected, and
-fixture cleanup passed the integrity audit. Section 155 defines the Roadmap V2
-order. Phase 5, Conversational GitHub repository deployment, is the next V2
-milestone and is NOT STARTED.
+fixture cleanup passed the integrity audit.
+
+The [Roadmap V3 integration candidate](ROADMAP.md) gives the proposed product
+sequence. The next engineering milestone is
+[minimal Codex + Gemini orchestration](ROADMAP.md#pre-phase-5-engineering-milestone).
+It builds on the local simulation-only runner. Phase 5, Autonomous GitHub
+Deployment, will be its first real-world pilot and is **NOT STARTED**.
+Implementation requires separate authorization.
 
 This document is the canonical engineering handoff for the entire ReactorLab platform.
 
@@ -2476,9 +2481,9 @@ COMPLETE + DEPLOYED + LIVE PROVEN + INTEGRITY AUDITED
 
 ---
 
-# 78. Immediate Next Milestone After Roadmap V2
+# 78. Historical Phase 4D2 Milestone
 
-Next official milestone (this does not authorize implementation):
+The milestone identified after Phase 4D1 was:
 
 ```text
 Phase 4D2
@@ -4647,9 +4652,9 @@ exact next roadmap milestone. It has not started and requires new authorization.
 
 # 155. Official Roadmap V2 Reordering — December 19, 2026
 
-This documentation-only revision supersedes the future ordering in historical
-sections 83–104 and 147. It changes priorities and phase numbers after Phase 4D1;
-it does not change completed implementation or production evidence.
+This section records the historical V2 ordering. The revision superseded the
+earlier ordering in sections 83–104 and 147. It changed priorities and phase
+numbers after Phase 4D1. See [ROADMAP.md](ROADMAP.md) for V3.
 
 The strategy is:
 
@@ -4796,9 +4801,8 @@ are part of Phase 17.
 | 18 Multi-node ReactorLab | 18 Secure multi-node ReactorLab |
 | No standalone phase | 5 Conversational GitHub repository deployment |
 
-Historical evidence keeps the phase numbers it used at the time when clearly
-labeled as Roadmap V1 or a historical checkpoint. All current and future
-planning must use Roadmap V2.
+Historical evidence keeps the phase numbers it used at the time. The V3
+candidate defines its own ordering in [ROADMAP.md](ROADMAP.md).
 
 ## Authorization boundary
 
@@ -4811,8 +4815,8 @@ one phase never grants authority to begin the next.
 # 156. Phase 4D2 Final Closure — December 20, 2026
 
 This section supersedes earlier current-status statements that describe Phase
-4D2 as unstarted. Historical Phase 4D1 evidence and the Roadmap V2 reordering
-above remain valid and are not instructions to repeat completed tests.
+4D2 as unstarted. The Phase 4D1 evidence and V2 reordering above are
+historical records of completed work and planning at the time.
 
 ## Reviewed implementation
 
@@ -4900,10 +4904,9 @@ live action mutation was performed for Phase 4D2 acceptance.
 
 ## Closure and authorization boundary
 
-Phase 4D2 is COMPLETE. Phase 4D3, Second narrow typed action, is the exact next
-Roadmap V2 milestone. No second action has been selected. This closure does not
-authorize selecting or implementing it, and it does not authorize Phase 5 or
-later work.
+Phase 4D2 is COMPLETE. At its closure, the next V2 milestone was to select a
+second typed action in Phase 4D3. Section 157 records the completed selection,
+deployment, and acceptance.
 
 ---
 
@@ -4913,8 +4916,7 @@ This section supersedes earlier current-status statements that describe Phase
 4D3 as unstarted or its action as unselected. Those statements remain historical
 context and are not instructions to repeat the completed deployment or proof.
 See [Production Verification](PRODUCTION_VERIFICATION.md#phase-4d3-production-verification)
-for the acceptance record and [Roadmap V2](ROADMAP.md#exact-next-milestone) for
-the next milestone.
+for the acceptance record and [Roadmap V3](ROADMAP.md) for the proposed sequence.
 
 ## Reviewed implementation and deployed provenance
 
@@ -5015,7 +5017,6 @@ failure/unknown event, and all seven pre-existing applications remain unchanged.
 
 ## Closure and authorization boundary
 
-Phase 4D3 is COMPLETE. Phase 5 is the exact next Roadmap V2 milestone, but it is
-NOT STARTED and requires separate explicit authorization. This closure does not
-authorize a merge, push, production mutation, another replay, another rollback,
-or any Phase 5 implementation.
+Phase 4D3 is COMPLETE. Phase 5 remains **NOT STARTED**. The
+[pre-Phase 5 engineering milestone](ROADMAP.md#pre-phase-5-engineering-milestone)
+and Phase 5 each require separate authorization.

@@ -51,10 +51,13 @@ History stores request/result identity and operational facts such as route,
 model, confidence, reads, reasoner calls, validation, token/timing facts, and
 errors. It is durable production evidence.
 
-MiniAI's deployed SQLite schema version is 4. The November 17, 2026 migration
-preserved all pre-existing proposal, event, and History row hashes: 5 proposals,
-15 events, and 23 History entries at deployment. These are historical baseline
-counts, not permanent totals; subsequent acceptance creates new records.
+MiniAI's deployed SQLite schema version is 5. The
+[Phase 4D3 verification record](PRODUCTION_VERIFICATION.md#controlled-deployment-and-preservation)
+records preservation through the v4 to v5 migration. The November 17, 2026 v4
+migration preserved all pre-existing proposal, event, and History row hashes
+across 5 proposals, 15 events, and 23 History entries. Those counts are a
+historical baseline.
+
 Action proposals persist:
 
 - action ID, kind, origin, target, and typed arguments;
@@ -82,17 +85,20 @@ proposal_created
 policy_authorized_on_creation
 confirmation_granted
 cancelled
+execution_dispatch_reserved
 execution_started
 execution_succeeded
 execution_failed
+execution_precondition_failed
 execution_outcome_unknown
 ```
 
 Failure events store one closed, safe category. Raw upstream errors, local paths,
 credentials, and provider bodies are not action data.
 
-Schema v4 adds an ambiguity event with `executing` as both source and
-destination state. Migration preserves all prior proposal and event values.
+Schema v5 adds durable rollback dispatch reservation and precondition failure
+events. Schema v4 added an ambiguity event with `executing` as both source and
+destination state. The migrations preserved prior proposal and event values.
 Schema v3's event CHECK constraints require this small migration to represent
 ambiguity explicitly without falsely labeling it failure.
 
@@ -121,5 +127,5 @@ deliberately deterministic.
 Not implemented: persisted post-action target observations, conversational
 repository deployment plans, preview identity, Git-backed source changes,
 object storage, MiniVault identities and rotation, agent capability grants,
-platform restore manifests, or multi-node identity/placement. Their official
-Roadmap V2 order is defined in `ROADMAP.md`.
+platform restore manifests, or multi-node identity/placement. See the
+[Roadmap V3 candidate](ROADMAP.md) for current scope and sequencing.

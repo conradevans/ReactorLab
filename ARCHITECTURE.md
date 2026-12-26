@@ -1,6 +1,6 @@
 # ReactorLab Architecture
 
-Status: verified workspace architecture as of December 19, 2026.
+Status: verified workspace architecture through Phase 4D3.
 
 [`REACTORLAB_CONTEXT.md`](REACTORLAB_CONTEXT.md) is the master narrative and
 engineering handoff. This document is the focused architecture reference.
@@ -29,7 +29,7 @@ ReactorLab is currently a single-node personal developer cloud:
 | ReactorLab | Unified platform state, historical observability, host recovery evidence, relationships, and the private MiniAI read contract |
 | MiniDeploy | Source identity, builds, deployments, containers, health, logs, restart, redeploy, rollback, routing, and deployment history |
 | MiniBase | PostgreSQL databases and roles, credentials, attachments, backups, restore, deletion safety, exploration, and Activity |
-| MiniAI | Typed evidence, bounded reasoning, History, action policy, authorization, audit records, and the narrow restart executor |
+| MiniAI | Typed evidence, bounded reasoning, History, action policy, authorization, audit records, and narrow restart and rollback executors |
 | miniai-restart-canary | Disposable application for restart proof without risking real workloads |
 
 ### Authoritative flows
@@ -40,8 +40,9 @@ validated MiniDeploy and MiniBase responses. Runtime and deployment logs remain
 a deliberate exception read directly from MiniDeploy.
 
 MiniAI sends `restart_application` through
-`POST /deployments/{app}/restart`. It does not operate Docker or systemd.
-MiniDeploy remains authoritative for application lifecycle.
+`POST /deployments/{app}/restart` and uses MiniDeploy's private preconditioned
+contract for `rollback_deployment`. MiniDeploy remains authoritative for
+application lifecycle and container operations.
 
 MiniDeploy and MiniBase use private authenticated integration contracts.
 MiniBase owns the database and credential; MiniDeploy owns the application
@@ -56,11 +57,13 @@ awaiting_confirmation -> authorized -> executing -> succeeded
                      \-> cancelled
 ```
 
-Assistant-suggested restart actions require confirmation. Confirmation and
-execution are separate HTTP mutations. Only `restart_application` has a real
-executor; catalog entries for rollback and deploy are not executable.
+Assistant-suggested restart actions require confirmation. Rollback requires
+explicit confirmation and warning acknowledgment. Confirm and Execute are
+separate HTTP mutations. `restart_application` and `rollback_deployment` are
+executable. Repository deployment is planned for Phase 5.
 
-The executor persists `executing` before calling MiniDeploy and never retries
+The restart executor persists `executing` before calling MiniDeploy. Rollback
+commits a durable dispatch reservation first. Neither retries automatically
 after dispatch. Definitive pre-mutation rejection can become `failed`.
 Transport or response ambiguity leaves the action `executing`, records
 `execution_outcome_unknown`, and projects durable `outcome_unknown` through
@@ -73,8 +76,8 @@ outcome event is also conservatively projected as unknown.
 - MiniDeploy stores deployment metadata, exact source identity, history, and logs.
 - MiniBase stores non-secret metadata in SQLite and application data in a
   private PostgreSQL service with per-project databases and roles.
-- MiniAI stores chats, History, proposals, and events in SQLite schema version 4.
-  The Phase 4D1 implementation is deployed; migration preserved historical rows.
+- MiniAI stores chats, History, proposals, and events in SQLite schema version 5.
+  The Phase 4D3 migration preserved historical rows.
 - Passwords and other secrets are not stored in ordinary metadata records.
 
 The Dell is the production node. Services bind to loopback origins; public
@@ -96,13 +99,12 @@ There is no current multi-node scheduler, consensus layer, or service mesh.
 
 ## Future roadmap architecture
 
-Phase 4D1 is complete. Roadmap V2 finishes the action foundation with 4D2
-recovery UX and 4D3 a second action, then prioritizes conversational GitHub
-repository deployment, previews, controlled web research, AI evaluation,
-Git-backed source editing, and specialized least-privilege agents as the MiniAI
-capability path. Expanded observability, self-healing, MiniBase object storage,
-MiniVault, off-node disaster recovery, installer/productization, and multi-node
-ReactorLab follow. See `ROADMAP.md` for official phase numbers.
+Phase 4D3 completed the action foundation. The [Roadmap V3 candidate](ROADMAP.md)
+retains a single-node, self-hosted platform through the V1 release and schedules
+secure multi-node operation after it. Phase 5 is **NOT STARTED**. Its
+[orchestration prerequisite](ROADMAP.md#pre-phase-5-engineering-milestone)
+is an isolated development tool, separate from MiniAI's runtime and typed
+service contracts.
 
 Future capabilities require explicit authorization and must not be described as
 implemented.
