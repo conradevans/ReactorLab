@@ -1,6 +1,6 @@
 # ReactorLab Roadmap
 
-Status: official Roadmap V2 ordering as of December 20, 2026.
+Status: official Roadmap V2 ordering as of December 25, 2026.
 
 [`REACTORLAB_CONTEXT.md`](REACTORLAB_CONTEXT.md) is the master narrative.
 Listing a phase here does not authorize implementation.
@@ -47,6 +47,10 @@ Completed foundation:
 - Phase 4D2 action details, durable execution timelines, bounded post-action
   observation, recovery guidance, controlled deployment, authenticated
   read-only production acceptance, and final preservation audit.
+- Phase 4D3 typed deployment rollback, strict deployment-identity preconditions,
+  schema-v5 dispatch reservation, explicit warning acknowledgment, controlled
+  deployment, real A → B → A live proof, replay rejection, cleanup, and final
+  privileged preservation acceptance.
 
 ```text
 Phase 4D1
@@ -56,26 +60,29 @@ COMPLETE + DEPLOYED + LIVE PROVEN + INTEGRITY AUDITED
 Phase 4D2
 Action observability and recovery UX
 COMPLETE + DEPLOYED + READ-ONLY ACCEPTED + INTEGRITY AUDITED
+
+Phase 4D3
+Preconditioned deployment rollback action
+COMPLETE + DEPLOYED + LIVE PROVEN + REPLAY REJECTED + INTEGRITY AUDITED
 ```
 
 The verified implementation and production evidence are recorded in
-[`PRODUCTION_VERIFICATION.md`](PRODUCTION_VERIFICATION.md). Phase 4D2 added no
-schema migration or new action kind. The December 19 roadmap revision changes
-future priority and numbering only; it does not alter completed implementation
-or acceptance facts.
+[`PRODUCTION_VERIFICATION.md`](PRODUCTION_VERIFICATION.md). Phase 4D3 added the
+`rollback_deployment` action and MiniAI schema v5 while preserving existing
+History, action audit records, protected rows, and the seven pre-existing
+applications. The December 19 roadmap revision changes priority and numbering
+only; it does not alter completed implementation or acceptance facts.
 
 ## Exact next milestone
 
 ```text
-Phase 4D3
-Second narrow typed action
-UNSTARTED + REQUIRES EXPLICIT AUTHORIZATION
+Phase 5
+Conversational GitHub repository deployment
+NOT STARTED + REQUIRES EXPLICIT AUTHORIZATION
 ```
 
-Phase 4D3 may add one additional real typed infrastructure action to demonstrate
-that the action architecture is extensible beyond restart. The action has not
-been selected. Phase 4D2 completion does not authorize selection or
-implementation.
+Phase 4 is complete. Phase 5 requires separate authorization to implement
+bounded deployment of existing code from an identified GitHub repository.
 
 ## Phase 4 — Finish the MiniAI action foundation
 
@@ -83,24 +90,27 @@ implementation.
 |---|---|---|
 | 4D1 | Failure, ambiguity, reconciliation, and recovery hardening | Complete |
 | 4D2 | Action observability and recovery UX | Complete |
-| 4D3 | Second narrow typed action | Unstarted |
+| 4D3 | Preconditioned deployment rollback action | Complete |
 
-Phase 4D3 adds one additional real typed infrastructure action to demonstrate
-that the action architecture is extensible beyond restart. This roadmap does
-not select the action.
-
-It must retain:
+Phase 4D3 proves that the action architecture extends beyond restart through the
+typed `rollback_deployment` action. It retains:
 
 - typed `ActionKind` and target;
 - deterministic policy;
 - durable proposal and audit trail;
-- explicit authorization;
+- explicit confirmation and warning acknowledgment;
 - a narrow executor;
-- bounded failure semantics;
-- tests and live proof where appropriate.
+- strict `deployment_identity_v1` preconditions;
+- a durable pre-dispatch reservation and nonretryability boundary;
+- bounded failure and ambiguity semantics;
+- deterministic tests and a completed disposable live proof.
 
-Phase 4 ends when the action foundation is reference-quality and demonstrably
-extensible.
+The production proof recorded one successful rollback, one HTTP 409 replay
+rejection, and cleanup of the disposable fixture. The action still records
+success after the fixture's current observation began returning HTTP 404.
+Incomplete legacy provenance fails closed. Rollback does not reverse database
+or schema migrations. Ambiguous outcomes are never automatically retried.
+MiniDeploy mutation serialization assumes one authoritative server process.
 
 ## Phase 5 — Conversational GitHub repository deployment
 
@@ -290,8 +300,8 @@ remain substantially simpler and more inspectable than Kubernetes.
 | Phase | Outcome | Status |
 |---|---|---|
 | 4D2 | Action observability and recovery UX | Complete |
-| 4D3 | Second narrow typed action | Unstarted |
-| 5 | Conversational GitHub repository deployment | Future |
+| 4D3 | Preconditioned deployment rollback action | Complete |
+| 5 | Conversational GitHub repository deployment | Not started |
 | 6 | Preview deployments | Future |
 | 7 | Controlled web research | Future |
 | 8 | AI trustworthiness and evaluation | Future |
@@ -347,6 +357,5 @@ These require separate authorization if implementation is involved.
 
 ## Authorization rule
 
-This closure update is documentation only. It does not authorize Phase 4D3,
-Phase 5, or anything later. Completion of one phase never grants authority to
-begin the next.
+This closure update records Phase 4D3 completion. Phase 5 and later phases
+require separate authorization.

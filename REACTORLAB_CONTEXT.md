@@ -1,12 +1,12 @@
 # ReactorLab Engineering Context
 
-Last major handoff update: December 20, 2026
+Last major handoff update: December 25, 2026
 
-Latest execution status: section 156 supersedes earlier current-status text.
-Phase 4D2 is COMPLETE, deployed, read-only accepted in production, and
-integrity-audited. Section 155 defines the official Roadmap V2 order. Phase 4D3,
-Second narrow typed action, is the exact next milestone; the action is unselected
-and implementation is unauthorized.
+Latest execution status: section 157 supersedes earlier current-status text.
+Phase 4D3 is COMPLETE. The live rollback succeeded, replay was rejected, and
+fixture cleanup passed the integrity audit. Section 155 defines the Roadmap V2
+order. Phase 5, Conversational GitHub repository deployment, is the next V2
+milestone and is NOT STARTED.
 
 This document is the canonical engineering handoff for the entire ReactorLab platform.
 
@@ -4904,3 +4904,118 @@ Phase 4D2 is COMPLETE. Phase 4D3, Second narrow typed action, is the exact next
 Roadmap V2 milestone. No second action has been selected. This closure does not
 authorize selecting or implementing it, and it does not authorize Phase 5 or
 later work.
+
+---
+
+# 157. Phase 4D3 Final Closure — December 25, 2026
+
+This section supersedes earlier current-status statements that describe Phase
+4D3 as unstarted or its action as unselected. Those statements remain historical
+context and are not instructions to repeat the completed deployment or proof.
+See [Production Verification](PRODUCTION_VERIFICATION.md#phase-4d3-production-verification)
+for the acceptance record and [Roadmap V2](ROADMAP.md#exact-next-milestone) for
+the next milestone.
+
+## Reviewed implementation and deployed provenance
+
+Phase 4D3 selected deployment rollback as the second narrow typed action. The
+reviewed production source revisions are:
+
+```text
+MiniDeploy: 1d46bffb9ba779b0ea94f4cea75b61ed2bc5811b
+MiniDeploy binary SHA-256:
+c1c3d55ce2813fbf70adbbb25c7e32cec394152fcaf98854100a1da107f0552a
+
+MiniAI: b6d79d1f3a7c1589ffbe93ef78ac7a1ca0fba90f
+MiniAI binary SHA-256:
+106dc10728e4b16ad537c76d93f30d1587cef577286e0049467c3b0cff6ea0b2
+```
+
+Documentation commits made after deployment are not source provenance for
+these binaries. No rebuild or restart is needed to close the documentation.
+
+## Typed rollback architecture
+
+MiniDeploy computes `deployment_identity_v1` from a canonical record containing
+the application, deployment strategy, exact source commit, immutable image ID
+or full-stack image IDs, and activation time. The private rollback-plan contract
+returns exact current and previous identities. The execution contract accepts
+only their fingerprints, re-reads both identities while holding in-process
+deployment mutation serialization, and rejects any precondition change before
+rollback. It verifies that the activated deployment uses the authorized previous
+artifact and returns its new activation identity. Legacy or incomplete records
+cannot produce the identity and fail closed.
+
+MiniAI persists both complete identities in typed `rollback_deployment`
+arguments. The action is classified as irreversible and requires a separate
+confirmation plus warning acknowledgment. Schema v5 durably commits
+`execution_dispatch_reserved` before transmitting the mutation. That reservation
+makes the action nonretryable across concurrent requests, process failure, and
+transport ambiguity. `execution_started` and the terminal result are recorded
+according to dispatch evidence; unknown or ambiguous outcomes are never
+automatically retried.
+
+This action rolls back application deployment state only. It does not reverse a
+database or schema migration. MiniDeploy's current mutation serialization is
+in-process and therefore assumes a single authoritative server process.
+
+## Controlled deployment and database preservation
+
+The controlled deployment installed the exact reviewed MiniDeploy and MiniAI
+candidates, migrated MiniAI from schema v4 to v5, and retained the existing
+History, audit records, five Phase 4D1 fixtures, and nine protected-table
+baselines. The deployment checkpoint is:
+
+```text
+/var/lib/reactorlab/phase4d3-20261223T053859Z
+```
+
+Final database verification reported schema v5, SQLite integrity `ok`, zero
+foreign-key violations, 32 History entries, 9 action proposals, and 30 action
+events. All pre-existing protected rows were unchanged.
+
+## Disposable A → B → A live proof
+
+The proof used only disposable application
+`phase4d3-rollback-proof-20261223t062258z`. It deployed A, deployed B, and
+performed exactly one authorized successful rollback from B to A using:
+
+```text
+action_ad12b8b26952f6d49a6916c886f0645d
+```
+
+The durable action chronology is exactly proposal, confirmation, dispatch
+reservation, execution start, and execution success. A deliberate single replay
+POST returned HTTP 409 with no second reservation, start, dispatch, or rollback.
+After full preservation verification, a single-attempt fixture-only DELETE
+removed the disposable application. Neither request was automatically retried.
+All seven original production applications remained unchanged.
+
+Historical action success is durable even though current target observation
+returns HTTP 404 after fixture deletion. Current observation is supplementary
+state, not an execution receipt, and cannot relabel the successful outcome.
+
+## Final checkpoint and privileged acceptance
+
+```text
+Proof checkpoint:
+/var/lib/reactorlab/phase4d3-live-rollback-proof-20261223T062258Z
+Marker stage: cleanup_complete
+Marker SHA-256:
+fc8654b8faebc23b7fb65c19841ac9ecddefc041c28dfd1367634da1ebe8bffe
+
+Acceptance status: PASS
+Acceptance classification: LIVE_PROOF_COMPLETE_VERIFIED
+Acceptance writes performed: 0
+```
+
+The checkpoint is intact, the fixture is absent from every authoritative
+surface, the action has exactly one reservation/start/success and no
+failure/unknown event, and all seven pre-existing applications remain unchanged.
+
+## Closure and authorization boundary
+
+Phase 4D3 is COMPLETE. Phase 5 is the exact next Roadmap V2 milestone, but it is
+NOT STARTED and requires separate explicit authorization. This closure does not
+authorize a merge, push, production mutation, another replay, another rollback,
+or any Phase 5 implementation.

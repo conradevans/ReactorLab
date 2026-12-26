@@ -1,4 +1,156 @@
-# Phase 4D2 Production Verification
+# Phase 4D3 Production Verification
+
+Status: **COMPLETE**, December 25, 2026. Reviewed implementation, controlled
+deployment, database migration, disposable A → B → A live rollback proof,
+single-attempt replay rejection, fixture cleanup, and the final privileged
+read-only acceptance have passed.
+
+## Reviewed implementation and deployed provenance
+
+Phase 4D3 added the second executable typed action,
+`rollback_deployment`, across MiniDeploy and MiniAI:
+
+- MiniDeploy `a3e641d` added the preconditioned rollback contract;
+- MiniDeploy `1d46bffb9ba779b0ea94f4cea75b61ed2bc5811b` serialized deployment
+  metadata mutations with rollback validation;
+- MiniAI `b6d79d1f3a7c1589ffbe93ef78ac7a1ca0fba90f` added the typed rollback
+  action, schema-v5 persistence, executor, API, and action UI.
+
+The exact production source and executable identities remain:
+
+```text
+Repository: MiniDeploy
+Branch at review: feat/phase-4d3-preconditioned-rollback
+Deployed source commit: 1d46bffb9ba779b0ea94f4cea75b61ed2bc5811b
+Running binary SHA-256:
+c1c3d55ce2813fbf70adbbb25c7e32cec394152fcaf98854100a1da107f0552a
+
+Repository: MiniAI
+Branch at review: feat/phase-4d3-rollback-action
+Deployed source commit: b6d79d1f3a7c1589ffbe93ef78ac7a1ca0fba90f
+Running binary SHA-256:
+106dc10728e4b16ad537c76d93f30d1587cef577286e0049467c3b0cff6ea0b2
+```
+
+Later documentation commits are not binary provenance. No production rebuild or
+restart is required for this documentation closure.
+
+## Rollback contract and execution boundary
+
+MiniDeploy now exposes a narrow private plan/read/execute contract for a typed
+deployment rollback. `deployment_identity_v1` binds each release to its
+application, deployment strategy, exact source commit, immutable image ID or
+IDs, and activation time through a canonical SHA-256 fingerprint. Legacy or
+incomplete deployment records that cannot supply all identity fields fail
+closed.
+
+The plan captures exact current and previous identities. At execution,
+MiniDeploy re-reads and validates both fingerprints while holding the same
+in-process mutation serialization used by deployment metadata changes. A
+changed current release, changed rollback target, missing history, detached
+database, or unavailable identity is rejected before rollback. MiniDeploy
+verifies that the activated deployment uses the authorized previous artifact
+and returns its new activation identity.
+
+MiniAI stores both complete identity bindings in the durable action arguments.
+The irreversible action requires explicit confirmation and explicit warning
+acknowledgment. Schema v5 adds a durable `execution_dispatch_reserved` boundary:
+the reservation is committed before transmission to MiniDeploy, makes the
+action nonretryable. The subsequent audit events distinguish success,
+definitive rejection before mutation, and unknown outcomes. An ambiguous outcome
+may leave only the reservation if the result cannot be recorded.
+
+## Controlled deployment and preservation
+
+The guarded deployment installed only the reviewed MiniDeploy and MiniAI
+candidates, migrated MiniAI from schema v4 to v5, and preserved the existing
+History, action audit, Phase 4D1 fixtures, and nine protected table baselines.
+The successful deployment checkpoint remains:
+
+```text
+/var/lib/reactorlab/phase4d3-20261223T053859Z
+```
+
+The schema migration preserved existing data and finished with SQLite integrity
+`ok` and zero foreign-key violations. No database restore was required.
+
+## Disposable production rollback proof
+
+The bounded live proof used only the disposable application
+`phase4d3-rollback-proof-20261223t062258z`. It deployed version A, deployed
+version B, and executed exactly one authorized rollback from B to A through
+action:
+
+```text
+action_ad12b8b26952f6d49a6916c886f0645d
+```
+
+The rollback action has exactly one dispatch reservation, one execution start,
+one success, and no failure or unknown event. Version A was healthy after
+rollback. One deliberate replay POST was then rejected with HTTP 409; it caused
+no second reservation, execution start, dispatch, or rollback. Cleanup made one
+DELETE attempt for the disposable fixture after replay rejection and full
+preservation verification. Neither request was automatically retried. The
+fixture is absent from the deployment API, metadata, history, containers,
+routes, and database attachment records. All seven pre-existing applications
+remain unchanged.
+
+The durable proof checkpoint and terminal marker are preserved:
+
+```text
+Checkpoint: /var/lib/reactorlab/phase4d3-live-rollback-proof-20261223T062258Z
+Marker stage: cleanup_complete
+Marker SHA-256:
+fc8654b8faebc23b7fb65c19841ac9ecddefc041c28dfd1367634da1ebe8bffe
+```
+
+## Final privileged acceptance
+
+The final SHA-pinned, strictly read-only acceptance returned:
+
+```text
+status: PASS
+classification: LIVE_PROOF_COMPLETE_VERIFIED
+writes performed: 0
+schema version: 5
+SQLite integrity: ok
+foreign-key violations: 0
+History entries: 32
+action proposals: 9
+action events: 30
+original Phase 4D1 fixtures: 5
+pre-existing protected rows unchanged: true
+```
+
+The action's durable success remains authoritative after cleanup. Its current
+target observation now returns HTTP 404 because the disposable fixture was
+deleted; that current observation does not erase or reinterpret historical
+execution success. Existing MiniAI History and audit records remain preserved.
+
+## Known limitations and authorization boundary
+
+- Legacy deployment provenance that cannot produce a complete
+  `deployment_identity_v1` fails closed.
+- Deployment rollback changes application deployment state; it does not reverse
+  database or schema migrations.
+- Unknown or ambiguous execution outcomes are nonretryable and require explicit
+  reconciliation rather than automatic redispatch.
+- MiniDeploy's mutation lock is in-process and assumes one authoritative server
+  process owns deployment mutation.
+- A deleted target can make current observation return HTTP 404 even though the
+  historical execution record remains durably successful.
+
+Phase 4D3 is complete. Phase 5 is **NOT STARTED** and requires separate explicit
+authorization. This closure does not authorize implementation, merge, push, or
+another live rollback proof.
+
+---
+
+# Historical Phase 4D2 Production Verification
+
+This section preserves the Phase 4D2 closure record as it stood on December 20.
+Its forward-looking Phase 4D3 status is superseded by the completed Phase 4D3
+record above.
 
 Status: **COMPLETE**, December 20, 2026. Development, focused security review,
 controlled deployment, authenticated read-only production acceptance, and the
